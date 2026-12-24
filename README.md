@@ -2,19 +2,44 @@
 
 Offline maps, search, routing and turn-by-turn spoken directions for the whole United States, as a custom app for [Project NOMAD](https://www.projectnomad.us/). Everything runs on your own NOMAD server; once the road data is built, no internet is needed.
 
-- Search addresses, businesses, parks, lakes and campgrounds
-- Routes for car, truck/RV (size limits), motorcycle, bike, walking and scooter, with live spoken navigation
-- Category buttons (gas, food, water, camp, 🏞 parks…) on the map, with filters
-- USGS topo maps, contours, shaded relief and 3D terrain for areas you download
-- People with PINs, private and shared places, import/export (CSV, GPX, GeoJSON, KML), automatic backups
-- Fix wrong or missing places, with Admin approval and optional OpenStreetMap Notes
+## Features
+
+**Maps and search**
+- Find addresses, businesses, towns, coordinates, and parks, forests, lakes and rivers (with their outlines)
+- Category buttons on the map (⛽ Gas, 🍔 Food, 🛒 Grocery, 🏥 Hospital, 💊 Pharmacy, 🛏 Lodging, ⛺ Camp, 💧 Water, 🅿 Parking, 🚻 Rest area, 🏞 Parks): several at once, each with its own icon and color, readable labels, and a list that folds away
+- 🏞 Parks: national and state parks, forests, recreation areas and public/private campgrounds, with amenity and activity filters (water, showers, hookups, hiking, fishing, OHV…)
+- ⛰ USGS topo maps, contours, shaded relief, 3D terrain and tap-for-elevation for areas you download
+
+**Directions and navigation**
+- Car, truck/RV (height, width, length and weight limits), motorcycle, bike, walking/hiking trails and scooter
+- Up to 10 stops, route choices, avoid highways, tolls, ferries or unpaved roads
+- Live turn-by-turn navigation with spoken directions, custom tones, automatic rerouting and speed-limit signs
+- Print, GPX export, and route links to open on another device
+- My Location in the browser over https, or from a USB GPS receiver; optional Meshtastic radio positions (with Nomad Messages)
+
+**People and places**
+- People with PINs, Admins, and a "just look things up" mode
+- Private places and shared folders (Can edit / Can view), Send to…
+- Import and export places as CSV, GPX, GeoJSON and KML
+- ✏ Suggest a fix for wrong or missing places, approved by an Admin, with optional OpenStreetMap Notes
+
+**Looking after it**
+- Road data built on your own server, for one state, a region or the whole US, with a reminder when it gets old and a check for newer data
+- Export road data to set up another computer without a big build
+- Full Backup / Restore and automatic nightly backups (newest 5 kept)
+- Built-in Help with search (works offline), and About with every version
+
+## What it needs
+
+- **Project NOMAD** on a 64-bit Intel/AMD (x86_64) computer, with Docker.
+- **The map pictures come from Project NOMAD's own maps.** Nomad Navigator reads the states you've already downloaded in NOMAD's Maps Manager (`/opt/project-nomad/storage/maps`), shared read-only, so nothing is copied or downloaded twice. States without NOMAD maps still get search and routing, on a rough world map.
+- **Road data for search and routing is Nomad Navigator's own.** An Admin builds it once in ⚙ › Admin › 🗺 Road data, for one state, a region or the whole US. That needs internet while downloading (about 11 GB for the whole US); after that, everything works offline.
+- Memory: 4 GB for everyday use; more while building road data (see System requirements in the directions).
 
 ## Install
 
 1. Download the newest **nomad-navigator-X.Y.Z.zip** from [Releases](https://github.com/xxentre/nomad-navigator/releases). The release zip includes the `wheels/` folder that the Docker build needs; a plain clone of this repository does not (see `wheels/README.md`).
 2. Follow **nomad-navigator-build-steps.md** (also inside the zip as **Nomad Navigator - Install Directions.html**, with copy buttons).
-
-Requirements: a 64-bit Intel/AMD (x86_64) computer running Project NOMAD with Docker. See *System requirements* in the directions.
 
 ## Versions
 
