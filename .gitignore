@@ -1,0 +1,30 @@
+# ---- Nomad Navigator: never commit these ----
+# Python wheels are big binaries: they go in each GitHub Release's zip, not in git
+wheels/*.whl
+# Release zips and unzipped copies
+*.zip
+nn[0-9]*/
+# Data from a test run (the real data lives in /opt/project-nomad/storage/nomad-navigator on nomad1)
+data/
+backups/
+https/
+roaddata/
+topo/
+tones/
+maps-ro/
+# Keys, certificates and secrets
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+.env
+.env.*
+# Python and editor leftovers
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*~

@@ -1,0 +1,9 @@
+# Keep line endings the same on every computer
+* text=auto eol=lf
+*.whl binary
+*.png binary
+*.pbf binary
+*.ttf binary
+*.woff binary
+*.woff2 binary
+*.zip binary

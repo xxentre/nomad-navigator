@@ -1,0 +1,36 @@
+# Runs on every push and pull request: catches broken files and mismatched version numbers.
+name: checks
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Python files compile
+        run: python3 -m py_compile server/*.py
+      - name: JavaScript files parse
+        run: for f in public/js/*.js; do node --check "$f" || exit 1; done
+      - name: Version numbers agree
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            bash scripts/check-version.sh "${GITHUB_REF_NAME#v}"
+          else
+            bash scripts/check-version.sh
+          fi
+      - name: No big or secret files
+        run: |
+          big=$(find . -path ./.git -prune -o -type f -size +40M -print)
+          if [ -n "$big" ]; then echo "Files over 40 MB: $big"; exit 1; fi
+          if git ls-files | grep -E '\.(pem|key|p12|pfx|whl|zip)$|(^|/)\.env'; then echo "These files should not be in git"; exit 1; fi

@@ -1,0 +1,13 @@
+# The exact Python packages in each release's wheels/ folder.
+# The Docker build installs from wheels/ (no download); this list lets GitHub warn about known security problems.
+certifi==2026.11.20
+cffi==2.1.1
+charset-normalizer==3.5.3
+cryptography==51.0.1
+idna==3.22
+numpy==2.5.5
+osmium==4.4.0
+pycparser==3.12
+pyvalhalla==3.9.3
+requests==2.34.2
+urllib3==2.8.0
