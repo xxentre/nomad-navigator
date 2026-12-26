@@ -30,6 +30,23 @@ Offline maps, search, routing and turn-by-turn spoken directions for the whole U
 - Full Backup / Restore and automatic nightly backups (newest 5 kept)
 - Built-in Help with search (works offline), and About with every version
 
+## Quick install (ready-made image)
+
+Each release is also published as a ready-made Docker image, `ghcr.io/xxentre/nomad-navigator`, so you don't need to build anything.
+
+1. **On the Project NOMAD computer** (over SSH), run the one-time setup. It shows NOMAD's maps to Nomad Navigator **read-only**, downloads the image, and prints what to type in Project NOMAD:
+   ```bash
+   curl -fsSLO https://raw.githubusercontent.com/xxentre/nomad-navigator/main/scripts/install.sh
+   less install.sh        # read it first (q to quit)
+   sudo bash install.sh
+   ```
+2. **In Project NOMAD** (port 8080) › Add App, enter what it printed: Docker Image `ghcr.io/xxentre/nomad-navigator:X.Y.Z`, port `8590 > 8590`, volume `/opt/project-nomad/storage/nomad-navigator : /app`, and Resource Limits. Press Save & Restart.
+3. **Open** `http://<your-nomad-computer>:8590`. The first person becomes the Admin, and the Road data panel opens.
+
+**To update:** edit Nomad Navigator in Project NOMAD, change the version at the end of the Docker Image, and press Save & Restart. Your data stays.
+
+Prefer to build it yourself? Each release's zip has the full source and step-by-step directions (**Nomad Navigator - Install Directions.html**).
+
 ## What it needs
 
 - **Project NOMAD** on a 64-bit Intel/AMD (x86_64) computer, with Docker.

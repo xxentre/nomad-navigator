@@ -1,0 +1,11 @@
+7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f  certifi-2026.11.20-py3-none-any.whl
+c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf  cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+e5e4785d8a0adeadfbdf75f4efc357911842674651cbafd7e97f69b11ec3cbc6  charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl
+da039a0be9bf0d9f45d9993dc73335791f254049fb0acedf83b8af86d6dd99d4  cryptography-51.0.1-cp311-abi3-manylinux_2_28_x86_64.whl
+31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4  idna-3.22-py3-none-any.whl
+704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507  numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+ecafde45fe14ee68ac6090745b797aecc907dc7daa2ea4d33ebd568b37aa9733  osmium-4.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e  pycparser-3.12-py3-none-any.whl
+3b9aea5b8035ca5a5cb3073f8ca36a85402ec6cc6b629e47f3f1e7bc5a4d7873  pyvalhalla-3.9.3-cp312-abi3-manylinux_2_28_x86_64.whl
+2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0  requests-2.34.2-py3-none-any.whl
+0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3  urllib3-2.8.0-py3-none-any.whl

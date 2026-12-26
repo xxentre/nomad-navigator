@@ -28,7 +28,7 @@ The one port, 8590, answers both **http://nomad1:8590** and **https://nomad1:859
 - `server/`: the server (Python), in 11 files.
 - `public/`: the web page: `index.html`, `app.css`, `favicon.svg`, `js/` (12 files), `vendor/` (the map drawing library and the contour library) and `assets/` (map fonts and icons).
 - `wheels/`: the routing engine (Valhalla), the OpenStreetMap reader and the certificate maker, as ready-made Python packages, so the build doesn't download them.
-- `CHANGELOG.md`, and the GitHub files: `README.md`, `LICENSE`, `SECURITY.md`, `THIRD-PARTY-NOTICES.md`, `RELEASING.md`, `requirements.txt`, `.gitignore`, `.gitattributes`, `scripts/check-version.sh` and `.github/` (they don't affect the app).
+- `CHANGELOG.md`, and the GitHub files: `README.md`, `LICENSE`, `SECURITY.md`, `THIRD-PARTY-NOTICES.md`, `RELEASING.md`, `requirements.txt`, `.gitignore`, `.gitattributes`, `scripts/check-version.sh`, `scripts/install.sh` (the quick-install setup), `wheels/SHA256SUMS` and `.github/` (they don't affect the app).
 - These directions twice: as `nomad-navigator-build-steps.md`, and as **Nomad Navigator - Install Directions.html**. Double-click the HTML file, then use the Copy buttons.
 
 **Disk space:** the app itself is about 660 MB once built. Road data for the whole US uses about **15–25 GB** (with about 0.3–1 GB of park outlines and some 20–60 MB of campground and activity details), and about **40 GB must be free while it builds**. nomad1 has plenty.
@@ -40,6 +40,8 @@ You need two Terminal tabs on the Mac:
 - **SSH tab:** a tab logged in to nomad1 (`ssh admin1@nomad1`).
 
 **Already have 1.2.0?** Skip to **Updating from 1.2.0** just below; you don't need Steps 1–13.
+
+**Other people installing it** (not nomad1) can use the **Quick install** on the GitHub page instead: one setup command, then the ready-made image `ghcr.io/xxentre/nomad-navigator:1.3.0` in Project NOMAD's Add App form. The steps here build the image from this zip, as before. See also **Switching nomad1 to the ready-made image** under Updating later.
 
 ---
 
@@ -551,6 +553,16 @@ SSH tab:
 cd ~/nomad-navigator && sudo docker build -t local/nomad-navigator:X.Y.Z .
 ```
 Then edit **Nomad Navigator** in Nomad, change the Docker Image to `local/nomad-navigator:X.Y.Z`, and press Save & Restart. The **Resource Limits** you set there stay the same. Press **Cmd+Shift+R** in the browser. Road data, places, people and certificates all carry over; you don't need to rebuild the road data or trust the certificate again.
+
+### Switching nomad1 to the ready-made image (optional)
+Once the image is on GitHub, nomad1 can use it instead of building from the zip. Your data stays, because the volume is the same.
+1. SSH tab:
+   ```bash
+   sudo docker pull ghcr.io/xxentre/nomad-navigator:1.3.0
+   ```
+2. In Nomad, edit **Nomad Navigator**, change the **Docker Image** to `ghcr.io/xxentre/nomad-navigator:1.3.0`, and press **Save & Restart**.
+3. From then on, an update is: `sudo docker pull ghcr.io/xxentre/nomad-navigator:X.Y.Z`, then change the version in the Docker Image and Save & Restart. No zip, scp or docker build.
+4. Clean up the old `local/nomad-navigator` images with `sudo docker rmi local/nomad-navigator:1.3.0` (and older), and old ready-made ones with `sudo docker rmi ghcr.io/xxentre/nomad-navigator:X.Y.Z`.
 
 **Updating the roads themselves** (new roads and businesses) doesn't need a new version: **⚙ › Admin › 🗺 Road data › 🔄 Update road data**.
 

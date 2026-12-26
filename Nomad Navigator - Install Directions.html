@@ -69,7 +69,7 @@ hr{border:0;border-top:1px solid #d8dee7;margin:30px 0} a{color:#1f6feb}
 <li><code>server/</code>: the server (Python), in 11 files.</li>
 <li><code>public/</code>: the web page: <code>index.html</code>, <code>app.css</code>, <code>favicon.svg</code>, <code>js/</code> (12 files), <code>vendor/</code> (the map drawing library and the contour library) and <code>assets/</code> (map fonts and icons).</li>
 <li><code>wheels/</code>: the routing engine (Valhalla), the OpenStreetMap reader and the certificate maker, as ready-made Python packages, so the build doesn't download them.</li>
-<li><code>CHANGELOG.md</code>, and the GitHub files: <code>README.md</code>, <code>LICENSE</code>, <code>SECURITY.md</code>, <code>THIRD-PARTY-NOTICES.md</code>, <code>RELEASING.md</code>, <code>requirements.txt</code>, <code>.gitignore</code>, <code>.gitattributes</code>, <code>scripts/check-version.sh</code> and <code>.github/</code> (they don't affect the app).</li>
+<li><code>CHANGELOG.md</code>, and the GitHub files: <code>README.md</code>, <code>LICENSE</code>, <code>SECURITY.md</code>, <code>THIRD-PARTY-NOTICES.md</code>, <code>RELEASING.md</code>, <code>requirements.txt</code>, <code>.gitignore</code>, <code>.gitattributes</code>, <code>scripts/check-version.sh</code>, <code>scripts/install.sh</code> (the quick-install setup), <code>wheels/SHA256SUMS</code> and <code>.github/</code> (they don't affect the app).</li>
 <li>These directions twice: as <code>nomad-navigator-build-steps.md</code>, and as <strong>Nomad Navigator - Install Directions.html</strong>. Double-click the HTML file, then use the Copy buttons.</li>
 </ul>
 <p><strong>Disk space:</strong> the app itself is about 660 MB once built. Road data for the whole US uses about <strong>15–25 GB</strong> (with about 0.3–1 GB of park outlines and some 20–60 MB of campground and activity details), and about <strong>40 GB must be free while it builds</strong>. nomad1 has plenty.</p>
@@ -80,6 +80,7 @@ hr{border:0;border-top:1px solid #d8dee7;margin:30px 0} a{color:#1f6feb}
 <li><strong>SSH tab:</strong> a tab logged in to nomad1 (<code>ssh admin1@nomad1</code>).</li>
 </ul>
 <p><strong>Already have 1.2.0?</strong> Skip to <strong>Updating from 1.2.0</strong> just below; you don't need Steps 1–13.</p>
+<p><strong>Other people installing it</strong> (not nomad1) can use the <strong>Quick install</strong> on the GitHub page instead: one setup command, then the ready-made image <code>ghcr.io/xxentre/nomad-navigator:1.3.0</code> in Project NOMAD's Add App form. The steps here build the image from this zip, as before. See also <strong>Switching nomad1 to the ready-made image</strong> under Updating later.</p>
 <hr />
 <h2>System requirements</h2>
 <p><strong>Computer running Project NOMAD</strong></p>
@@ -703,6 +704,18 @@ scp -r nn-new/nomad-navigator admin1@nomad1:~/
 <div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code>cd ~/nomad-navigator &amp;&amp; sudo docker build -t local/nomad-navigator:X.Y.Z .
 </code></pre></div>
 <p>Then edit <strong>Nomad Navigator</strong> in Nomad, change the Docker Image to <code>local/nomad-navigator:X.Y.Z</code>, and press Save &amp; Restart. The <strong>Resource Limits</strong> you set there stay the same. Press <strong>Cmd+Shift+R</strong> in the browser. Road data, places, people and certificates all carry over; you don't need to rebuild the road data or trust the certificate again.</p>
+<h3>Switching nomad1 to the ready-made image (optional)</h3>
+<p>Once the image is on GitHub, nomad1 can use it instead of building from the zip. Your data stays, because the volume is the same.</p>
+<ol>
+<li>SSH tab:</li>
+</ol>
+<div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">sudo docker pull ghcr.io/xxentre/nomad-navigator:1.3.0
+</code></pre></div>
+<ol start="2">
+<li>In Nomad, edit <strong>Nomad Navigator</strong>, change the <strong>Docker Image</strong> to <code>ghcr.io/xxentre/nomad-navigator:1.3.0</code>, and press <strong>Save &amp; Restart</strong>.</li>
+<li>From then on, an update is: <code>sudo docker pull ghcr.io/xxentre/nomad-navigator:X.Y.Z</code>, then change the version in the Docker Image and Save &amp; Restart. No zip, scp or docker build.</li>
+<li>Clean up the old <code>local/nomad-navigator</code> images with <code>sudo docker rmi local/nomad-navigator:1.3.0</code> (and older), and old ready-made ones with <code>sudo docker rmi ghcr.io/xxentre/nomad-navigator:X.Y.Z</code>.</li>
+</ol>
 <p><strong>Updating the roads themselves</strong> (new roads and businesses) doesn't need a new version: <strong>⚙ › Admin › 🗺 Road data › 🔄 Update road data</strong>.</p>
 <p><strong>When to update the road data:</strong></p>
 <ul>
