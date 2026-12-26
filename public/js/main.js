@@ -104,7 +104,7 @@ async function doSignin(p, extra, msg) {
     }
     location.hash = location.hash; // keep shared-route links
     if (S.started) location.reload(); else { $('.signin')?.remove(); startApp(); }
-    if (r.me.must_change) setTimeout(() => openSettings('pin'), 1500);
+    if (r.me.must_change) { if (r.me.safety_ok) setTimeout(() => openSettings('pin'), 1500); else S.afterSafety = () => openSettings('pin'); }
     return true;
   } catch (e) { if (msg) msg.textContent = e.message; else toast(e.message, 'bad'); return false; }
 }
@@ -132,6 +132,7 @@ function startApp() {
   if (S.started) return;
   S.started = true;
   document.title = 'Nomad Navigator';
+  setTimeout(() => safetyCheck(), 900);   // 1.3.0
   const p = prefs();
   D.mode = p.mode || 'car'; D.avoid = Object.assign({}, p.avoid); D.hills = p.hills ?? 0.5;
   applyTheme();

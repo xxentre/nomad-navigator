@@ -475,7 +475,7 @@ function printRoute() {
 <h1>🧭 ${esc(stops.map(s => s.name).join(' → '))}</h1>
 <div>${esc(MODES.find(m => m[0] === D.mode)[2])} · ${fmtDist(r.length)} · ${fmtTime(r.time)} · printed ${new Date().toLocaleString()}</div>
 ${img ? `<img src="${img}">` : ''}
-<table>${rows}</table><p style="color:#666;font-size:12px">Road data © OpenStreetMap contributors. Check road signs — the map may be out of date.</p>
+<table>${rows}</table><p style="color:#666;font-size:12px">Road data © OpenStreetMap contributors. Obey road signs; map data may be out of date. Nomad Navigator is provided as is, without warranty.</p>
 <script>setTimeout(()=>print(),400)<\/script></body></html>`);
   w.document.close();
 }

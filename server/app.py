@@ -29,7 +29,8 @@ import store as storemod  # noqa: E402
 import topo as topomod  # noqa: E402
 from pmtiles import TileRouter  # noqa: E402
 
-APP_VERSION = "1.2.0"
+APP_VERSION = "1.3.0"
+SAFETY_VERSION = 1   # 1.3.0: raise this when the safety notice text changes; everyone sees it again
 APP_NAME = "Nomad Navigator"
 PORT = int(os.environ.get("NN_PORT", "8590"))
 DATA_ROOT = os.environ.get("NN_DATA", "/app")
@@ -137,7 +138,8 @@ def person_public(p):
         return None
     return {"id": p["id"], "name": p["name"], "color": p["color"], "admin": p["admin"], "prefs": p["prefs"],
             "no_pin": p.get("no_pin", False), "has_pin": bool(p.get("pin_hash")),
-            "must_change": p.get("must_change", False)}
+            "must_change": p.get("must_change", False),
+            "safety_ok": (p.get("safety_ack") or {}).get("v", 0) >= SAFETY_VERSION}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -423,7 +425,7 @@ def a_boot(h, q):
     return h.ok({
         "app": APP_NAME, "version": APP_VERSION, "https": h.https, "setup_needed": not STORE.d["people"],
         "people": STORE.people_public(), "me": person_public(me),
-        "guest_allowed": STORE.settings.get("guest_allowed", True),
+        "guest_allowed": STORE.settings.get("guest_allowed", True), "safety_version": SAFETY_VERSION,
         "road": {"ready": bool(cur) and ROAD.routing_ok(), "current": cur,
                  "building": bool(ROAD.job and ROAD.job.get("state") == "running"),
                  "search": bool(SEARCH.path)},
@@ -485,6 +487,17 @@ def a_signout(h, q):
     h.send(200, {"ok": True}, headers={"Set-Cookie": "nn_s=; Path=/; Max-Age=0; SameSite=Lax"})
 
 
+@api("POST", "/api/me/safety")
+def a_safety(h, q):
+    """1.3.0: the person pressed I understand on the safety notice. Only they can do this for themselves."""
+    p = require_me(h)
+    with STORE.lock:
+        p["safety_ack"] = {"v": SAFETY_VERSION, "at": int(time.time())}
+        STORE.save()
+    STORE.log(p["name"], "read the safety notice (I understand)")
+    h.ok({"me": person_public(p)})
+
+
 @api("POST", "/api/me/prefs")
 def a_prefs(h, q):
     p = require_me(h)
@@ -535,6 +548,10 @@ def a_state(h, q):
     v = STORE.view_for(p["id"])
     v["rev"] = STORE.d["rev"]
     v["people"] = STORE.people_public()
+    if p["admin"]:   # 1.3.0: who has read the safety notice (Admins only)
+        for x in v["people"]:
+            ack = STORE.d["people"].get(x["id"], {}).get("safety_ack") or {}
+            x["safety_at"] = ack.get("at") if ack.get("v", 0) >= SAFETY_VERSION else None
     v["me"] = person_public(p)
     if p["admin"]:
         v["fixes_pending"] = len(FIXES.d["pending"])

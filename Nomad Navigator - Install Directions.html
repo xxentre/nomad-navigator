@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nomad Navigator 1.2.0 - Install Directions</title>
+<title>Nomad Navigator 1.3.0 - Install Directions</title>
 <style>
 body{font:16px/1.55 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;max-width:900px;margin:0 auto;padding:24px 20px 80px;color:#17202c;background:#fff}
 h1{font-size:28px;border-bottom:3px solid #1f6feb;padding-bottom:8px} h2{font-size:22px;margin-top:36px;border-bottom:1px solid #d8dee7;padding-bottom:4px} h3{font-size:18px;margin-top:24px}
@@ -12,7 +12,7 @@ table{border-collapse:collapse;margin:10px 0;width:100%} td,th{border:1px solid 
 hr{border:0;border-top:1px solid #d8dee7;margin:30px 0} a{color:#1f6feb}
 @media print{.copy{display:none}}
 </style></head><body>
-<h1>Nomad Navigator 1.2.0: Build and Install on nomad1</h1>
+<h1>Nomad Navigator 1.3.0: Build and Install on nomad1</h1>
 <p>Nomad Navigator finds <strong>addresses, businesses and places</strong>, plans <strong>routes</strong> and gives <strong>turn-by-turn spoken directions</strong> for the whole United States, and for <strong>48 other countries and territories</strong> (Canada, Mexico, Central and South America, Europe, Australia and New Zealand, southern Africa), all on nomad1 with <strong>no internet</strong> once the road data is built. It works in a browser on computers, phones and tablets.</p>
 <ul>
 <li><strong>Map pictures</strong> come straight from Project NOMAD's own map files (the states you downloaded in NOMAD's Maps Manager). They're shared read-only and never copied.</li>
@@ -34,7 +34,7 @@ hr{border:0;border-top:1px solid #d8dee7;margin:30px 0} a{color:#1f6feb}
 <tbody>
 <tr>
 <td>Docker Image</td>
-<td><code>local/nomad-navigator:1.2.0</code></td>
+<td><code>local/nomad-navigator:1.3.0</code></td>
 </tr>
 <tr>
 <td>Display name</td>
@@ -79,7 +79,7 @@ hr{border:0;border-top:1px solid #d8dee7;margin:30px 0} a{color:#1f6feb}
 <li><strong>Mac tab:</strong> a normal Terminal tab (<strong>Cmd+T</strong>).</li>
 <li><strong>SSH tab:</strong> a tab logged in to nomad1 (<code>ssh admin1@nomad1</code>).</li>
 </ul>
-<p><strong>Already have 1.1.0?</strong> Skip to <strong>Updating from 1.1.0</strong> just below; you don't need Steps 1–13.</p>
+<p><strong>Already have 1.2.0?</strong> Skip to <strong>Updating from 1.2.0</strong> just below; you don't need Steps 1–13.</p>
 <hr />
 <h2>System requirements</h2>
 <p><strong>Computer running Project NOMAD</strong></p>
@@ -176,46 +176,44 @@ hr{border:0;border-top:1px solid #d8dee7;margin:30px 0} a{color:#1f6feb}
 </ul>
 <p><strong>Optional:</strong> Nomad Messages 1.1.2 or newer, for radio positions.</p>
 <p>In the app, <strong>⚙ › ℹ️ About › This computer</strong> shows how the computer compares (✅ / ⚠), and <strong>❓ Help › System requirements</strong> has this list.</p>
-<h2>Changes in 1.2.0</h2>
+<h2>Changes in 1.3.0</h2>
 <ul>
-<li><strong>🌎 Other countries</strong> in <strong>⚙ › Admin › 🗺 Road data</strong>: a curated list of 48 countries and territories, grouped by region:<ul>
-<li>US territories (Puerto Rico, US Virgin Islands, Guam, N. Mariana Is. &amp; American Samoa);</li>
-<li>Canada &amp; Mexico; Central America; the Caribbean; South America;</li>
-<li>Europe (British Isles, Western, Central, Nordic, Southern); Australia &amp; New Zealand; southern Africa.</li>
-<li><strong>⭐ Popular</strong> buttons (Canada, Mexico, Puerto Rico, United Kingdom, Germany…) and three groups: <strong>Pan-American route</strong>, <strong>Western Europe</strong>, <strong>Scandinavia</strong>.</li>
+<li><strong>⚠ Safety notice.</strong> Each person sees it once, at their first sign-in after the update (or their very first sign-in), and presses <strong>I understand</strong>:<ul>
+<li>always obey road signs, closures and local laws;</li>
+<li>map data can be wrong or out of date;</li>
+<li>truck and RV limits aren't guaranteed;</li>
+<li>a road or trail on the map isn't permission to use it;</li>
+<li>don't use the device while driving;</li>
+<li>don't rely on it alone in remote areas or emergencies;</li>
+<li>provided "as is", without warranty (MIT License).</li>
 </ul>
 </li>
-<li><strong>Only what you tick is used.</strong> Countries take no disk, memory or download until they're chosen. A server outside the US can have its own country and <strong>no US states at all</strong>.</li>
-<li>States and countries are built into <strong>one</strong> network, so routes cross borders (for example Arizona and Sonora).</li>
-<li><strong>Map pictures for countries</strong> come from Project NOMAD (<code>mx_20261225_z15.pmtiles</code> and the like); <strong>🖼 Match my installed maps</strong> picks them. A map file whose name isn't recognized is listed under <strong>🖼 Map files not matched</strong>, with <strong>This map is for…</strong>.</li>
-<li><strong>Directions language</strong> in ⚙ › My settings: written and spoken directions in 14 languages, the matching voices, and place names on the map in that language where the map has them.</li>
-<li><strong>Kilometers or miles</strong> to start from where the road data is (miles for the US and the UK, km elsewhere), for anyone who hasn't chosen. A round red-ring speed-limit sign with km. Truck/RV sizes in meters and tonnes with km.</li>
-<li><strong>Addresses the local way:</strong> “Hauptstraße 12” as well as “12 Main St”; accents and letters like ß, ø, å don't matter in search; English names (such as “National Museum”) find places too.</li>
-<li><strong>The map opens on your road data's area</strong> the first time on a device, not on the US.</li>
-<li>USGS Topo is marked <strong>US only</strong> in Add area; contours, relief and 3D work everywhere.</li>
-<li>New Help topics: <strong>Road data for other countries</strong> and <strong>Directions language</strong>.</li>
-<li><strong>No road data rebuild</strong> is needed for 1.2.0 unless you add countries.</li>
+<li>It's remembered on nomad1, so it doesn't come back on that person's other devices. With <strong>🔍 Just look things up</strong> it's remembered on that device. <strong>Later</strong> closes it until next time; search and the map still work, but <strong>▶ Start</strong> navigation waits for it (▶ Practice doesn't). It shows again only if the notice text changes.</li>
+<li><strong>Admins</strong> see who has accepted it, and when, in <strong>⚙ › Admin › 👥 People</strong> (the <strong>⚠ Safety</strong> column), and in the Activity log. Nobody can accept it for someone else.</li>
+<li><strong>Always there:</strong> a new Help topic <strong>Safety and disclaimer</strong>, a link in <strong>⚙ › ℹ️ About</strong>, a disclaimer line on <strong>🖨 Printed directions</strong>, and a short reminder for the first seconds of navigation.</li>
+<li>The README has a <strong>Safety and disclaimer</strong> section.</li>
+<li><strong>No road data rebuild</strong> is needed for 1.3.0.</li>
 </ul>
-<p>1.1.0 added ✏ place fixes with Admin approval and optional OpenStreetMap Notes. 1.0.9 added the road data age, reminder and 🔎 Check for newer data. 1.0.8 added the elevation status in 🗺 Map layers and ➕ Add a topo area here. 1.0.7 made the names on the map easier to read (sizes and label boxes). 1.0.6 added the 🏞 Parks button on the map, several categories at once with labels, ▾ Hide list, and keeping your zoom. 1.0.5 added ⛰ Topo maps and the 🗺 Layers button. 1.0.4 added the 🏞 Parks tab, public/private campgrounds, and amenity and activity filters. 1.0.3 added parks, lakes and rivers to search. 1.0.2 added Resource Limits guidance, Build speed, Export / Import and System requirements.</p>
-<h2>Updating from 1.1.0 (you already have Nomad Navigator 1.1.0)</h2>
-<p>Your road data, topo areas, places, place fixes, people and certificates carry over. <strong>If a road data build or a topo download is running, let it finish or pause it first</strong> (U3 restarts the app; a paused topo download picks up where it left off).</p>
-<p><strong>U1. Mac tab:</strong> download <strong>nomad-navigator-1.2.0.zip</strong> into Downloads, then:</p>
+<p>1.2.0 added road data for 48 other countries and territories, Directions language (14 languages), kilometers outside the US and UK, and local-style addresses. 1.1.0 added ✏ place fixes with Admin approval and optional OpenStreetMap Notes. 1.0.9 added the road data age, reminder and 🔎 Check for newer data. 1.0.8 added the elevation status in 🗺 Map layers and ➕ Add a topo area here. 1.0.7 made the names on the map easier to read (sizes and label boxes). 1.0.6 added the 🏞 Parks button on the map, several categories at once with labels, ▾ Hide list, and keeping your zoom. 1.0.5 added ⛰ Topo maps and the 🗺 Layers button. 1.0.4 added the 🏞 Parks tab, public/private campgrounds, and amenity and activity filters. 1.0.3 added parks, lakes and rivers to search. 1.0.2 added Resource Limits guidance, Build speed, Export / Import and System requirements.</p>
+<h2>Updating from 1.2.0 (you already have Nomad Navigator 1.2.0)</h2>
+<p>Your road data, topo areas, places, place fixes, people and certificates carry over. <strong>If a road data build or a topo download is running, let it finish or pause it first</strong> (U3 restarts the app).</p>
+<p><strong>U1. Mac tab:</strong> download <strong>nomad-navigator-1.3.0.zip</strong> into Downloads, then:</p>
 <div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">cd ~/Downloads
-rm -rf nn120
-unzip -q nomad-navigator-1.2.0.zip -d nn120
-scp -r nn120/nomad-navigator admin1@nomad1:~/
+rm -rf nn130
+unzip -q nomad-navigator-1.3.0.zip -d nn130
+scp -r nn130/nomad-navigator admin1@nomad1:~/
 </code></pre></div>
 <p><strong>U2. SSH tab</strong> (log in with <code>ssh admin1@nomad1</code> if needed):</p>
 <div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">cd ~/nomad-navigator
-grep -o 'APP_VERSION = &quot;1.2.0&quot;' server/app.py
-sudo docker build -t local/nomad-navigator:1.2.0 .
+grep -o 'APP_VERSION = &quot;1.3.0&quot;' server/app.py
+sudo docker build -t local/nomad-navigator:1.3.0 .
 </code></pre></div>
-<p>The grep should print <code>APP_VERSION = "1.2.0"</code>. Wait for <code>naming to docker.io/local/nomad-navigator:1.2.0</code>.</p>
+<p>The grep should print <code>APP_VERSION = "1.3.0"</code>. Wait for <code>naming to docker.io/local/nomad-navigator:1.3.0</code>.</p>
 <p><strong>U3. Nomad (Firefox, http://nomad1:8080):</strong> edit <strong>Nomad Navigator</strong>:</p>
 <ol>
 <li>Change the <strong>Docker Image</strong> to:</li>
 </ol>
-<div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code>local/nomad-navigator:1.2.0
+<div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code>local/nomad-navigator:1.3.0
 </code></pre></div>
 <ol start="2">
 <li>Keep the Resource Limits you have (the everyday <code>4096</code> / <code>2</code> is fine).</li>
@@ -223,27 +221,20 @@ sudo docker build -t local/nomad-navigator:1.2.0 .
 </ol>
 <p><strong>U4. Firefox:</strong> open http://nomad1:8590 and press <strong>Cmd+Shift+R</strong>.</p>
 <ol>
-<li><strong>⚙ › ℹ️ About</strong> should say <strong>1.2.0</strong> for both the server and this page.</li>
-<li>Try it: <strong>⚙ › 👤 My settings</strong> has <strong>Directions language</strong> (leave it on English (US)). <strong>⚙ › Admin › 🗺 Road data</strong> has <strong>⭐ Popular</strong> buttons and <strong>▸ 🌎 Other countries</strong> below the US regions. Your states stay ticked as they were; <strong>don't press Apply changes</strong> unless you mean to add a country.</li>
-<li>If you have Mexico's map in NOMAD (<code>mx_20261225_z15.pmtiles</code>), <strong>Mexico</strong> now shows 🖼 in the list.</li>
+<li>About a second after the page opens, <strong>⚠ Before you use Nomad Navigator</strong> appears. Read it and press <strong>I understand</strong>.</li>
+<li><strong>⚙ › ℹ️ About</strong> should say <strong>1.3.0</strong> for both the server and this page, and has a <strong>⚠ Safety and disclaimer</strong> link.</li>
+<li><strong>⚙ › Admin › 👥 People</strong> shows ✅ and the time beside your name in the <strong>⚠ Safety</strong> column; everyone else shows <strong>Not yet</strong> until they sign in and accept it.</li>
+<li>Tell the family: the notice shows once for each person the next time they open Nomad Navigator.</li>
 </ol>
-<p><strong>U5 (optional). Add Mexico</strong> (or another country) to your road data. It needs internet while downloading, and Mexico adds about 620 MB to download and about 1.5 GB of road data.</p>
-<ol>
-<li>In Nomad, set Resource Limits to <code>24576</code> / <code>6</code> first (your whole build is rebuilt together), and Save &amp; Restart.</li>
-<li><strong>⚙ › Admin › 🗺 Road data.</strong> Open <strong>🌎 Other countries</strong> and tick <strong>Mexico</strong> (or press <strong>⭐ Mexico</strong>). Leave <strong>Keep downloads</strong> ticked, so the state files aren't downloaded again.</li>
-<li>Check the memory line says “enough”, then press <strong>Apply changes</strong>, then <strong>Start</strong>.</li>
-<li>When it says <strong>✅ Done</strong>, search for a place in Mexico (for example <em>Puerto Peñasco</em>) and route to it from Arizona. Your units stay miles, since your road data is mostly the US.</li>
-<li>Afterwards you can set Resource Limits back to <code>4096</code> / <code>2</code>.</li>
-</ol>
-<p>If you're still on 1.0.9 or older, do these same steps; the notes in the older directions (Hills data, the 1.0.4 rebuild) still apply.</p>
-<p>Then clean up 1.1.0 (see <strong>Cleaning up old versions</strong>).</p>
+<p>If you're still on 1.1.0 or older, do these same steps. To add other countries (new in 1.2.0), see Step 9 point 2.</p>
+<p>Then clean up 1.2.0 (see <strong>Cleaning up old versions</strong>).</p>
 <hr />
 <h2>Step 1: Unzip and copy to nomad1 (Mac tab)</h2>
-<p>Download <strong>nomad-navigator-1.2.0.zip</strong> from the chat into Downloads. Then run these in the Mac tab, and enter the admin1 password when asked:</p>
+<p>Download <strong>nomad-navigator-1.3.0.zip</strong> from the chat into Downloads. Then run these in the Mac tab, and enter the admin1 password when asked:</p>
 <div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">cd ~/Downloads
-rm -rf nn120
-unzip -q nomad-navigator-1.2.0.zip -d nn120
-scp -r nn120/nomad-navigator admin1@nomad1:~/
+rm -rf nn130
+unzip -q nomad-navigator-1.3.0.zip -d nn130
+scp -r nn130/nomad-navigator admin1@nomad1:~/
 </code></pre></div>
 <p>Every file should reach <strong>100%</strong> (there are a few hundred small font files; that's normal).</p>
 <h2>Step 2: Log in to nomad1 (SSH tab)</h2>
@@ -253,7 +244,7 @@ scp -r nn120/nomad-navigator admin1@nomad1:~/
 <div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">cd ~/nomad-navigator
 uname -m
 wc -c Dockerfile server/app.py public/js/panel.js public/vendor/maplibre-gl.js wheels/pyvalhalla-3.9.3-cp312-abi3-manylinux_2_28_x86_64.whl
-grep -o 'APP_VERSION = &quot;1.2.0&quot;' server/app.py
+grep -o 'APP_VERSION = &quot;1.3.0&quot;' server/app.py
 ls public/assets/fonts
 </code></pre></div>
 <ul>
@@ -274,11 +265,11 @@ ls public/assets/fonts
 </tr>
 <tr>
 <td><code>server/app.py</code></td>
-<td>78252</td>
+<td>79142</td>
 </tr>
 <tr>
 <td><code>public/js/panel.js</code></td>
-<td>45948</td>
+<td>45998</td>
 </tr>
 <tr>
 <td><code>public/vendor/maplibre-gl.js</code></td>
@@ -291,7 +282,7 @@ ls public/assets/fonts
 </tbody>
 </table>
 <ul>
-<li>Next it should say <code>APP_VERSION = "1.2.0"</code>, and the last line should list <code>Noto Sans Italic  Noto Sans Medium  Noto Sans Regular  OFL.txt</code>.</li>
+<li>Next it should say <code>APP_VERSION = "1.3.0"</code>, and the last line should list <code>Noto Sans Italic  Noto Sans Medium  Noto Sans Regular  OFL.txt</code>.</li>
 </ul>
 <p>If anything is different, run Step 1 again.</p>
 <h2>Step 4: Make the data folder and share Nomad's maps with it (SSH tab, new install only)</h2>
@@ -315,14 +306,14 @@ ls /opt/project-nomad/storage/nomad-navigator/maps-ro/pmtiles | head
 <p>If you ever download more states in NOMAD's Maps Manager, they show up here (and in Nomad Navigator) by themselves.</p>
 <h2>Step 5: Build the image (SSH tab)</h2>
 <div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">cd ~/nomad-navigator
-sudo docker build -t local/nomad-navigator:1.2.0 .
+sudo docker build -t local/nomad-navigator:1.3.0 .
 </code></pre></div>
-<p>Wait for <code>naming to docker.io/local/nomad-navigator:1.2.0</code> (or <code>Successfully tagged local/nomad-navigator:1.2.0</code>). It takes a minute or two.</p>
+<p>Wait for <code>naming to docker.io/local/nomad-navigator:1.3.0</code> (or <code>Successfully tagged local/nomad-navigator:1.3.0</code>). It takes a minute or two.</p>
 <p>If nomad1 has no internet just then, you'll see <code>osmium-tool skipped</code>. That's fine: the build still works. Road data then reads the state files one by one instead of joining them first, which works the same.</p>
 <h2>Step 6 (optional): Quick test (SSH tab)</h2>
-<div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">sudo docker run --rm -p 8590:8590 -v /opt/project-nomad/storage/nomad-navigator:/app local/nomad-navigator:1.2.0
+<div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">sudo docker run --rm -p 8590:8590 -v /opt/project-nomad/storage/nomad-navigator:/app local/nomad-navigator:1.3.0
 </code></pre></div>
-<p>You should see <code>Nomad Navigator 1.2.0 listening on port 8590 (http and https; data in /app; maps in /app/maps-ro/pmtiles)</code>. If it also says <code>Note: the maps folder … isn't there</code>, do Step 4 again.</p>
+<p>You should see <code>Nomad Navigator 1.3.0 listening on port 8590 (http and https; data in /app; maps in /app/maps-ro/pmtiles)</code>. If it also says <code>Note: the maps folder … isn't there</code>, do Step 4 again.</p>
 <p>Open <strong>http://nomad1:8590</strong> in Firefox. The tab should say <strong>Nomad Navigator</strong>. Press <strong>Ctrl+C</strong> in the SSH tab to stop the test.</p>
 <h2>Step 7: Add the app in Project NOMAD (Firefox)</h2>
 <ol>
@@ -331,7 +322,7 @@ sudo docker build -t local/nomad-navigator:1.2.0 .
 <li>Enter the values below. Each one can be copied.</li>
 </ol>
 <p><strong>Docker Image:</strong></p>
-<div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code>local/nomad-navigator:1.2.0
+<div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code>local/nomad-navigator:1.3.0
 </code></pre></div>
 <p><strong>Display name:</strong></p>
 <div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code>Nomad Navigator
@@ -453,8 +444,8 @@ sudo mv ~/FILE /opt/project-nomad/storage/nomad-navigator/roaddata/imports/
 <p>Any Meshtastic radio works if it sends its position on a channel your base radio shares (GPS radios, radios using a phone's location through the Meshtastic app, or a fixed position). Set <strong>position precision</strong> to full on your private channel. MeshCore radios aren't supported.</p>
 <h2>Step 12: Each device</h2>
 <ol>
-<li>Open <strong>https://nomad1:8590</strong> (after Step 10) or <strong>http://nomad1:8590</strong>, and bookmark it. After an update, press <strong>Cmd+Shift+R</strong> (Mac) or <strong>Ctrl+Shift+R</strong> (Windows) once. <strong>⚙ › ℹ️ About</strong> should say <strong>Nomad Navigator 1.2.0</strong> for both the server and this page.</li>
-<li><strong>Who's using this device?</strong> Tap your name and type your PIN. The browser stays signed in until <strong>Switch person</strong> or <strong>Sign out</strong> (your name button, top right). <strong>🔍 Just look things up</strong> lets anyone search and get directions without signing in (nothing is saved). An Admin can turn that off.</li>
+<li>Open <strong>https://nomad1:8590</strong> (after Step 10) or <strong>http://nomad1:8590</strong>, and bookmark it. After an update, press <strong>Cmd+Shift+R</strong> (Mac) or <strong>Ctrl+Shift+R</strong> (Windows) once. <strong>⚙ › ℹ️ About</strong> should say <strong>Nomad Navigator 1.3.0</strong> for both the server and this page.</li>
+<li><strong>Who's using this device?</strong> Tap your name and type your PIN. The first time, read the <strong>⚠ safety notice</strong> and press <strong>I understand</strong>. The browser stays signed in until <strong>Switch person</strong> or <strong>Sign out</strong> (your name button, top right). <strong>🔍 Just look things up</strong> lets anyone search and get directions without signing in (nothing is saved). An Admin can turn that off.</li>
 <li>Click anywhere on the page once so the browser allows sounds and spoken directions. If you see the yellow <strong>“Click anywhere…”</strong> bar, click it.</li>
 </ol>
 <hr />
@@ -611,7 +602,7 @@ sudo mv ~/FILE /opt/project-nomad/storage/nomad-navigator/roaddata/imports/
 </tr>
 <tr>
 <td>ℹ️ About</td>
-<td>Versions (server, this page, routing engine, road data, map files), <strong>What's new</strong> (3 newest open, older folded), the nomad1 certificate, credits</td>
+<td><strong>⚠ Safety and disclaimer</strong>; versions (server, this page, routing engine, road data, map files), <strong>What's new</strong> (3 newest open, older folded), the nomad1 certificate, credits</td>
 </tr>
 </tbody>
 </table>
@@ -626,7 +617,7 @@ sudo mv ~/FILE /opt/project-nomad/storage/nomad-navigator/roaddata/imports/
 <tbody>
 <tr>
 <td>👥 People</td>
-<td>Add, edit (name, color, Admin, No PIN), reset or clear a PIN, remove. There's always at least one Admin</td>
+<td>Add, edit (name, color, Admin, No PIN), reset or clear a PIN, remove; <strong>⚠ Safety</strong> column (who has accepted the safety notice, and when). There's always at least one Admin</td>
 </tr>
 <tr>
 <td>🔑 Sign-in</td>
@@ -693,6 +684,7 @@ maps-ro/                NOMAD's maps, read-only (Step 4)
 <p>The program lives inside the image (<code>/srv/nomad-navigator</code>), never in this folder. Rebuilding or installing a new version never touches your data. Saves go to a temporary file first and are then swapped in, so a power cut can't leave a half-written file.</p>
 <h2>Limits to know</h2>
 <ul>
+<li><strong>Safety:</strong> always obey road signs, closures and local laws; they come before the app's directions. Don't use the device while driving, and don't rely on it alone in remote areas or emergencies. Nomad Navigator is provided “as is”, without warranty (MIT License). See ❓ Help › Safety and disclaimer.</li>
 <li>Road data comes from OpenStreetMap. Most town and city addresses are there; some rural addresses are missing (search then finds the street). Truck limits, speed limits and turn rules are only as complete as OpenStreetMap. <strong>Always follow road signs.</strong> Wrong or missing places can be fixed with <strong>✏ Suggest a fix</strong> (see How to use it).</li>
 <li>Public transit routes aren't possible offline (they need schedules).</li>
 <li>Map pictures only exist for states and countries downloaded in NOMAD's Maps Manager (yours: everything except CT, ME, MA, NH, RI and VT, plus Mexico). Routing and search work in every state and country in the road data; elsewhere the map shows only a rough world view.</li>
@@ -730,14 +722,14 @@ scp -r nn-new/nomad-navigator admin1@nomad1:~/
 <div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">sudo docker images local/nomad-navigator
 </code></pre></div>
 <p>Remove each <strong>older</strong> version, for example:</p>
-<div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">sudo docker rmi local/nomad-navigator:1.1.0
+<div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">sudo docker rmi local/nomad-navigator:1.2.0
 </code></pre></div>
 <p>(<code>image is being used</code> means Nomad still runs that version: switch Nomad to the new one first.) Then remove leftovers from rebuilding and the copied folder:</p>
 <div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">sudo docker image prune -f
 rm -rf ~/nomad-navigator-old
 </code></pre></div>
 <p>On the Mac, move older <code>nomad-navigator-*.zip</code> files and <code>nn105</code>-style folders from Downloads to the Trash:</p>
-<div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">rm -rf ~/Downloads/nn100 ~/Downloads/nn101 ~/Downloads/nn102 ~/Downloads/nn103 ~/Downloads/nn104 ~/Downloads/nn105 ~/Downloads/nn106 ~/Downloads/nn107 ~/Downloads/nn108 ~/Downloads/nn109 ~/Downloads/nn110 ~/Downloads/nn120 ~/Downloads/nn-new
+<div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">rm -rf ~/Downloads/nn100 ~/Downloads/nn101 ~/Downloads/nn102 ~/Downloads/nn103 ~/Downloads/nn104 ~/Downloads/nn105 ~/Downloads/nn106 ~/Downloads/nn107 ~/Downloads/nn108 ~/Downloads/nn109 ~/Downloads/nn110 ~/Downloads/nn120 ~/Downloads/nn130 ~/Downloads/nn-new
 ls ~/Downloads/nomad-navigator-*.zip
 </code></pre></div>
 <p><strong>Nomad Cleanup</strong> does the image part for all your apps at once; it already removes older <code>local/…</code> images of any app (Nomad Navigator included) and keeps the one Nomad is using.</p>
@@ -751,7 +743,7 @@ ls ~/Downloads/nomad-navigator-*.zip
 sudo sed -i '\#/opt/project-nomad/storage/nomad-navigator/maps-ro#d' /etc/fstab
 sudo systemctl daemon-reload
 sudo rm -rf /opt/project-nomad/storage/nomad-navigator
-sudo docker rmi local/nomad-navigator:1.2.0
+sudo docker rmi local/nomad-navigator:1.3.0
 rm -rf ~/nomad-navigator
 </code></pre></div>
 <p>NOMAD's own maps in <code>/opt/project-nomad/storage/maps</code> are not affected. On each device you can also remove the trusted <strong>Nomad Navigator nomad1 CA</strong> certificate.</p>
@@ -760,7 +752,7 @@ rm -rf ~/nomad-navigator
 <p>Check that the app is running:</p>
 <div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">sudo docker ps --filter name=nomad_custom_nomad_navigator
 </code></pre></div>
-<p>Read its log. A good start shows <code>Nomad Navigator 1.2.0 listening on port 8590 …</code>:</p>
+<p>Read its log. A good start shows <code>Nomad Navigator 1.3.0 listening on port 8590 …</code>:</p>
 <div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">sudo docker logs nomad_custom_nomad_navigator
 </code></pre></div>
 <p>Read the road-data build log (also in ⚙ › Admin › Road data › Show log):</p>

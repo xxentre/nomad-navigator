@@ -193,6 +193,8 @@ const Nav = {
   async start(sim) {
     const r = D.routes[D.sel];
     if (!r) return;
+    if (!sim && !safetyOk() && !(await safetyCheck())) { toast('Press I understand on the safety notice to start navigating.', '', 5000); return; }   // 1.3.0
+    this.safeUntil = Date.now() + 10000;
     if (!sim && !window.NNavigatorNative) {
       if (Loc.source() === 'off') { toast('Location is turned off. Turn it on in ⚙ › Location, or use ▶ Practice.', 'bad', 6000); return; }
       if (Loc.source() === 'browser' && !window.isSecureContext) { Loc.needHttps(); return; }
@@ -336,6 +338,7 @@ const Nav = {
     $('#n-instr').textContent = m.instruction;
     const nx = mans[k + 1];
     $('#n-then').textContent = nx && (r.cum[nx.b] - r.cum[m.b]) < 400 ? navT().then + ' ' + manIcon(nx.type) + ' ' + nx.instruction : '';
+    if (this.safeUntil && Date.now() < this.safeUntil && !$('#n-then').textContent) $('#n-then').textContent = '🚦 Follow road signs. Don\'t use the phone while driving.';   // 1.3.0
 
     // time remaining
     const prev = mans[k - 1];

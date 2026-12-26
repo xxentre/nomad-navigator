@@ -1,6 +1,43 @@
 'use strict';
 /* Nomad Navigator — shared helpers, state, sounds, voice */
-const PAGE_VERSION = '1.2.0';
+const PAGE_VERSION = '1.3.0';
+
+/* 1.3.0: safety notice — shown once per person (saved on nomad1), once per device for Just look things up */
+const SAFETY_POINTS = [
+  ['🚦', 'Always obey road signs, closures and local laws.', 'They come before the app\'s directions.'],
+  ['🗺', 'Map data can be wrong or out of date.', 'Roads, addresses, businesses, speed limits and turn rules come from OpenStreetMap volunteers, and offline data gets older over time.'],
+  ['🚚', 'Truck and RV limits aren\'t guaranteed.', 'Height, width and weight limits are only as complete as the map data. Check clearances yourself.'],
+  ['🚧', 'A road or trail on the map isn\'t permission to use it.', 'It may be closed, private, seasonal, or unsafe for your vehicle. Check access and permit rules before you go.'],
+  ['📵', 'Don\'t use the device while driving.', 'Set your route before you leave, or let a passenger do it.'],
+  ['🧭', 'Don\'t rely on it alone in remote areas or emergencies.', 'Carry paper maps, and tell someone your plans.'],
+];
+function safetyBody() {
+  const b = h('div', { class: 'safety' });
+  for (const [ic, t, d] of SAFETY_POINTS) b.append(h('div', { class: 'sp' }, h('span', { class: 'ic' }, ic), h('div', {}, h('b', {}, t), ' ', h('span', { class: 'muted' }, d))));
+  b.append(h('p', { class: 'small muted', style: { marginTop: '10px' } }, 'Nomad Navigator is provided "as is", without warranty of any kind (MIT License). You use it at your own risk.'));
+  return b;
+}
+function safetyOk() {
+  if (S.me) return !!S.me.safety_ok;
+  return lsGet('safetyAck', 0) >= (S.boot?.safety_version || 1);
+}
+// Shows the notice if it hasn't been accepted. Resolves true once "I understand" is pressed (or already was).
+function safetyCheck() {
+  if (safetyOk()) return Promise.resolve(true);
+  if (S.safetyOpen) return S.safetyOpen;
+  S.safetyOpen = new Promise(res => {
+    let ok = false;
+    modal({ title: '⚠ Before you use Nomad Navigator', body: safetyBody(), help: 'safety',
+      buttons: [{ label: 'Later', cls: 'ghost' }, { label: 'I understand', cls: 'primary', onClick: async () => {
+        if (S.me) { const r = await api('/api/me/safety', { body: {} }); S.me.safety_ok = r.me.safety_ok; }
+        else lsSet('safetyAck', S.boot?.safety_version || 1);
+        ok = true;
+      } }],
+      onClose: () => { S.safetyOpen = null; res(ok); if (ok && S.afterSafety) { const f = S.afterSafety; S.afterSafety = null; setTimeout(f, 300); } } });
+  });
+  return S.safetyOpen;
+}
+function showSafety() { modal({ title: '⚠ Safety and disclaimer', body: safetyBody(), help: 'safety' }); }
 
 // 1.2.0: languages for written and spoken directions
 const DIR_LANGS = [['en-US', 'English (US)'], ['en-GB', 'English (UK)'], ['es-ES', 'Español'], ['fr-FR', 'Français'], ['de-DE', 'Deutsch'],

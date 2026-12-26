@@ -1,5 +1,12 @@
 # Nomad Navigator change log
 
+## 1.3.0 — 2026-12-26
+- ⚠ Safety notice: each person sees it once and presses I understand (remembered on nomad1 for all their devices; once per device for Just look things up). Later closes it until next time; ▶ Start navigation waits for it. It shows again only if the notice changes.
+- Admins see who has accepted it, and when, in ⚙ › Admin › 👥 People; it's in the Activity log too.
+- New Help topic Safety and disclaimer; a link in ⚙ › ℹ️ About; a disclaimer line on printed directions; a short reminder at the start of navigation.
+- The README has a Safety and disclaimer section.
+- No road data rebuild needed.
+
 ## 1.2.0 — 2026-12-25
 - 🌎 Other countries in ⚙ › Admin › 🗺 Road data: a curated list of 48 countries and territories (US territories, Canada & Mexico, Central America, the Caribbean, South America, Europe, Australia & New Zealand, southern Africa), with ⭐ Popular buttons and the Pan-American, Western Europe and Scandinavia groups.
 - Only what's ticked is downloaded and built; a country can be built alone, without US states. States and countries form one network, so routes cross borders.

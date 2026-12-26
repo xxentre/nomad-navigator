@@ -216,6 +216,8 @@ async function secAbout(b) {
   row('Connection', location.protocol === 'https:' ? '🔒 https' : 'http (location needs https)');
   b.append(t);
   if (a.system) b.append(thisComputerBox(a.system, a.maps.length));
+  b.append(h('div', { class: 'note small', style: { marginTop: '10px' } }, '⚠ ', h('a', { href: '#', onclick: e => { e.preventDefault(); showSafety(); } }, 'Safety and disclaimer'),
+    ' · Always obey road signs; map data can be out of date. Provided as is, without warranty (MIT License).'));
   b.append(h('h3', {}, 'What\'s new'));
   b.append(changelogBox(a.changelog));
   b.append(h('h3', {}, 'nomad1 certificate (for https)'));
@@ -260,10 +262,11 @@ function changelogBox(md) {
 async function secPeople(b) {
   b.append(h('h2', {}, '👥 People', helpLink('people')));
   await loadState();
-  const t = h('table', { class: 't' }, h('tr', {}, h('th', {}, ''), h('th', {}, 'Name'), h('th', {}, 'Role'), h('th', {}, 'PIN'), h('th', {}, '')));
+  const t = h('table', { class: 't' }, h('tr', {}, h('th', {}, ''), h('th', {}, 'Name'), h('th', {}, 'Role'), h('th', {}, 'PIN'), h('th', { title: 'Has pressed I understand on the safety notice' }, '⚠ Safety'), h('th', {}, '')));
   for (const p of S.people) {
     t.append(h('tr', {}, h('td', {}, personDot(p)), h('td', {}, p.name), h('td', {}, p.admin ? '⭐ Admin' : 'Member'),
       h('td', { class: 'small' }, p.no_pin ? 'No PIN' : p.has_pin ? (p.must_change ? 'Starting PIN' : 'Set') : 'Chooses at first sign-in'),
+      h('td', { class: 'small' }, p.safety_at ? '✅ ' + fmtDate(p.safety_at) : h('span', { class: 'muted' }, 'Not yet')),
       h('td', {}, h('button', { class: 'small', onclick: () => personDialog(p) }, 'Edit'))));
   }
   b.append(t, h('div', { class: 'actions' }, h('button', { class: 'primary', onclick: () => personDialog() }, '+ Add person')));

@@ -285,6 +285,16 @@ const HELP = [
 <li><b>Page looks old after an update</b> — press Ctrl+Shift+R (Cmd+Shift+R on a Mac) once.</li>
 <li><b>Certificate warning</b> — trust nomad1's certificate (see <a href="#" data-help="https">Trusting the certificate</a>).</li>
 </ul>` },
+  { id: 'safety', title: 'Safety and disclaimer', body: `
+<p>Nomad Navigator is a navigation aid, not a replacement for your own judgment.</p>
+<ul><li><b>Always obey road signs, closures and local laws.</b> They come before the app's directions.</li>
+<li><b>Map data can be wrong or out of date.</b> Roads, addresses, businesses, speed limits and turn rules come from OpenStreetMap volunteers, and offline data gets older over time. Wrong places can be fixed with ✏ Suggest a fix.</li>
+<li><b>Truck and RV limits aren't guaranteed.</b> Height, width and weight limits are only as complete as the map data. Check clearances yourself.</li>
+<li><b>A road or trail on the map isn't permission to use it.</b> It may be closed, private, seasonal, or unsafe for your vehicle. Check access and permit rules before you go.</li>
+<li><b>Don't use the device while driving.</b> Set your route before you leave, or let a passenger do it.</li>
+<li><b>Don't rely on it alone in remote areas or emergencies.</b> Carry paper maps, and tell someone your plans.</li></ul>
+<p>Nomad Navigator is provided “as is”, without warranty of any kind, as stated in its MIT License. You use it at your own risk.</p>
+<p><b>The notice:</b> each person sees it once and presses <b>I understand</b>; it's remembered on nomad1 for all their devices. <b>Later</b> closes it until the next time, and ▶ Start navigation waits until it's been accepted. With 🔍 Just look things up it's remembered on that device. It only shows again if the notice changes. Admins can see who has accepted it in ⚙ › Admin › 👥 People. You can read it any time in ⚙ › ℹ️ About.</p>` },
   { id: 'privacy', title: 'Where the data comes from', body: `
 <ul>
 <li>Roads, addresses and businesses: <b>OpenStreetMap</b> (© OpenStreetMap contributors, ODbL), downloaded as state files from Geofabrik.</li>
