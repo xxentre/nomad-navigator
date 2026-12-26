@@ -153,7 +153,7 @@ function startApp() {
 }
 
 (async function boot() {
-  try { S.boot = await api('/api/boot', { quiet401: true }); }
+  try { S.boot = await api('/api/boot', { quiet401: true }); if (S.boot && S.boot.default_units) GUEST_PREFS.units = S.boot.default_units; }
   catch (e) { document.body.append(h('div', { class: 'signin' }, h('div', { class: 'box' }, h('h1', {}, 'Nomad Navigator'), h('p', {}, e.message), h('button', { class: 'primary', onclick: () => location.reload() }, 'Try again')))); return; }
   S.me = S.boot.me;
   S.lastBuild = S.boot.road.building ? 'running' : null;

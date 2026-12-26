@@ -43,6 +43,7 @@ DEFAULT_SETTINGS = {
         "states": [],
         "hills": False,
         "keep_downloads": False,
+        "map_alias": {},
         "remind_months": 6,
         "auto_check": False,
     },
@@ -54,6 +55,8 @@ DEFAULT_SETTINGS = {
 
 DEFAULT_PREFS = {
     "units": "mi",
+    "units_set": False,        # 1.2.0: True once the person chose miles or km themselves
+    "dir_lang": "en-US",       # 1.2.0: language of written and spoken directions
     "map_style": "auto",
     "voice": True,
     "voice_name": "",
@@ -197,7 +200,8 @@ class Store:
             pid = new_id("p")
             p = {"id": pid, "name": name, "color": color or COLORS[len(self.d["people"]) % len(COLORS)],
                  "admin": bool(admin), "no_pin": bool(no_pin), "created": now(),
-                 "prefs": copy.deepcopy(DEFAULT_PREFS), "pin_hash": "", "salt": "",
+                 "prefs": dict(copy.deepcopy(DEFAULT_PREFS), units=self.settings.get("default_units") or "mi"),
+                 "pin_hash": "", "salt": "",
                  "must_change": bool(must_change)}
             if pin:
                 p["pin_hash"], p["salt"] = hash_pin(pin)

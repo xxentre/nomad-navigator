@@ -29,7 +29,7 @@ import store as storemod  # noqa: E402
 import topo as topomod  # noqa: E402
 from pmtiles import TileRouter  # noqa: E402
 
-APP_VERSION = "1.1.0"
+APP_VERSION = "1.2.0"
 APP_NAME = "Nomad Navigator"
 PORT = int(os.environ.get("NN_PORT", "8590"))
 DATA_ROOT = os.environ.get("NN_DATA", "/app")
@@ -89,6 +89,7 @@ TOPO.hills_in_use = lambda: bool((ROAD.current or {}).get("hills")) or bool((STO
 TOPO.check_files()
 DEM_CACHE = {}          # rendered elevation tiles (z, x, y) -> png bytes (a few hundred kept)
 TILES = TileRouter(MAPS_DIR)
+TILES.alias = STORE.settings["road"].setdefault("map_alias", {})
 RADIO = radiomod.Radio(STORE)
 CERTS = certsmod.Certs(os.path.join(DATA_ROOT, "https"))
 SSL_CTX = None
@@ -387,6 +388,34 @@ def allow_guest(h):
 
 
 # ---------------- boot / sign-in ----------------
+def home_bbox():
+    """1.2.0: where the map opens for someone new: the road data's area, else the installed maps' area."""
+    codes = [c for c in ((ROAD.current or {}).get("states") or []) if c in states.STATES]
+    if codes:
+        bbs = [states.STATES[c][2] for c in codes]
+        return [min(b[0] for b in bbs), min(b[1] for b in bbs), max(b[2] for b in bbs), max(b[3] for b in bbs)]
+    return TILES.bbox_of()
+
+
+def _road_activated(meta):
+    """1.2.0: after a build or import, km or miles to start, from where the road data is."""
+    codes = [c for c in (meta.get("states") or []) if c in states.STATES]
+    if not codes:
+        return
+    units = "mi" if states.uses_miles(codes) else "km"
+    with STORE.lock:
+        old = STORE.settings.get("default_units") or "mi"
+        STORE.settings["default_units"] = units
+        for p in STORE.d["people"].values():
+            # only people who never chose (still on the old default); anyone who picked km or miles keeps it
+            if not p["prefs"].get("units_set") and p["prefs"].get("units", old) == old:
+                p["prefs"]["units"] = units
+        STORE.save()
+
+
+ROAD.on_activate = _road_activated
+
+
 @api("GET", "/api/boot")
 def a_boot(h, q):
     me = h.me()
@@ -400,6 +429,7 @@ def a_boot(h, q):
                  "search": bool(SEARCH.path)},
         "maps": {"maxzoom": TILES.max_zoom(), "count": len(TILES.files) + (1 if TILES.world else 0),
                  "states": TILES.state_codes()},
+        "home": home_bbox(), "default_units": STORE.settings.get("default_units") or "mi",
         "radio": bool(STORE.settings["radio"].get("enabled")) and RADIO.can_see(me),
         "rev": STORE.d["rev"],
     })
@@ -460,7 +490,10 @@ def a_prefs(h, q):
     p = require_me(h)
     b = h.jbody()
     with STORE.lock:
-        p["prefs"] = storemod.deep_merge(p["prefs"], {k: v for k, v in b.items() if k in storemod.DEFAULT_PREFS})
+        upd = {k: v for k, v in b.items() if k in storemod.DEFAULT_PREFS}
+        if "dir_lang" in upd and upd["dir_lang"] not in roaddata.DIR_LANGS:
+            upd.pop("dir_lang")
+        p["prefs"] = storemod.deep_merge(p["prefs"], upd)
         STORE.save()
     h.ok({"prefs": p["prefs"]})
 
@@ -1277,7 +1310,9 @@ def a_route(h, q):
     need(ROAD.current, "Road data hasn't been built yet. An Admin can build it in ⚙ › Admin › Road data.", 503)
     stops = b.get("stops") or []
     need(len(stops) >= 2, "Add a start and a destination.", 400)
-    units = (p or {}).get("prefs", {}).get("units", b.get("units", "mi"))
+    units = (p or {}).get("prefs", {}).get("units", b.get("units", STORE.settings.get("default_units") or "mi"))
+    if not b.get("language"):
+        b["language"] = (p or {}).get("prefs", {}).get("dir_lang") or "en-US"
     req = roaddata.build_route_request(b, units, bool(ROAD.current.get("hills")))
     res = ROAD.valhalla("route", req)
     if "trip" not in res:
@@ -1577,6 +1612,15 @@ def a_road(h, q):
     st["states"] = [{"code": c, "name": v[0], "est_mb": v[3], "bytes": ROAD.remote_sizes.get(c),
                      "hills_mb": states.hills_estimate_mb([c])} for c, v in states.STATES.items()]
     st["regions"] = [{"id": r[0], "name": r[1], "states": r[2]} for r in states.REGIONS]
+    # 1.2.0: other countries
+    for d in st["states"]:
+        d["country"] = states.is_country(d["code"])
+    st["country_regions"] = [{"id": r[0], "name": r[1], "states": r[2]} for r in states.COUNTRY_REGIONS]
+    st["popular"] = states.POPULAR
+    st["shortcuts"] = [{"id": r[0], "name": r[1], "states": r[2]} for r in states.SHORTCUTS]
+    st["us_codes"] = states.US_CODES
+    st["unmatched_maps"] = TILES.unmatched()
+    st["map_alias"] = dict(TILES.alias)
     st["installed_maps"] = TILES.state_codes()
     st["settings"] = STORE.settings["road"]
     st["factors"] = {"routing": states.ROUTING_FACTOR, "search": states.SEARCH_FACTOR}
@@ -1585,6 +1629,24 @@ def a_road(h, q):
     st["remind"] = remind_info()
     st["fixes_retire"] = sum(1 for f in FIXES.d["approved"] if FIXES.retire_check(f))   # 1.1.0
     h.ok(st)
+
+
+@api("POST", "/api/admin/road/map_alias")
+def a_road_alias(h, q):
+    """1.2.0: "This map is for…": tie a map file NOMAD named in an unknown way to a state or country."""
+    a = require_admin(h)
+    b = h.jbody()
+    f = clean_text(b.get("file"), 200)
+    need(f and any(x.name == f for x in TILES.files), "That map file isn't there.", 404)
+    code = b.get("code")
+    with STORE.lock:
+        if code in states.STATES:
+            TILES.alias[f] = code
+        else:
+            TILES.alias.pop(f, None)
+        STORE.save()
+    STORE.log(a["name"], "matched map file %s" % f)
+    h.ok({"installed_maps": TILES.state_codes(), "unmatched_maps": TILES.unmatched(), "map_alias": dict(TILES.alias)})
 
 
 @api("POST", "/api/admin/road/check")

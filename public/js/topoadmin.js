@@ -126,7 +126,9 @@ async function topoAddDialog(draft) {
       const need = e.bytes + e.dem_bytes;
       est.className = 'note small' + (need * 1.2 > e.free_bytes ? ' bad' : '');
       est.innerHTML = '';
+      const offUS = !topoInUS(c.bbox);
       est.append(h('div', {}, h('b', {}, 'About ' + e.km2.toLocaleString() + ' km²')),
+        offUS && c.layers.usgs ? h('div', { style: { color: '#b06a00', fontWeight: '600' } }, '⚠ The USGS Topo map covers the US only. Untick it for this area; contours and shaded relief work everywhere.') : null,
         c.layers.usgs ? h('div', {}, `🗺 USGS Topo: about ${e.tiles.toLocaleString()} tiles, about ${fmtBytes(e.bytes)} (desert tiles are often smaller)`) : null,
         c.layers.dem ? h('div', {}, `⛰ Elevation: ${e.dem_cells} file${e.dem_cells === 1 ? '' : 's'}` + (e.dem_have ? ` (${e.dem_have} already here)` : '') + `, about ${fmtBytes(e.dem_bytes)}`) : null,
         h('div', {}, `Download time: about ${fmtTime(e.seconds)} (depends on the internet and the USGS server)`),
@@ -200,4 +202,10 @@ function topoDrawBox() {
     pts.push(ll);
     if (pts.length === 2) { draw(pts[0], pts[1]); done([Math.min(pts[0].lng, pts[1].lng), Math.min(pts[0].lat, pts[1].lat), Math.max(pts[0].lng, pts[1].lng), Math.max(pts[0].lat, pts[1].lat)]); }
   };
+}
+
+// 1.2.0: does a box [w, s, e, n] touch the US (where USGS Topo exists)?
+function topoInUS(b) {
+  const US = [[-125, 24, -66.9, 49.5], [-180, 51, -129, 72], [-161, 18.5, -154, 22.5], [-68, 17.6, -64.5, 18.6], [144.5, 13, 146.2, 20.7]];
+  return !!b && US.some(u => b[0] < u[2] && b[2] > u[0] && b[1] < u[3] && b[3] > u[1]);
 }

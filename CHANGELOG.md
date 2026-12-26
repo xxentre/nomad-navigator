@@ -1,5 +1,16 @@
 # Nomad Navigator change log
 
+## 1.2.0 — 2026-12-25
+- 🌎 Other countries in ⚙ › Admin › 🗺 Road data: a curated list of 48 countries and territories (US territories, Canada & Mexico, Central America, the Caribbean, South America, Europe, Australia & New Zealand, southern Africa), with ⭐ Popular buttons and the Pan-American, Western Europe and Scandinavia groups.
+- Only what's ticked is downloaded and built; a country can be built alone, without US states. States and countries form one network, so routes cross borders.
+- Country map files from Project NOMAD (mx_20261225_z15.pmtiles…) are recognized; files with other names can be matched with “This map is for…”.
+- Directions language (14 languages) for written and spoken directions, voices and map names.
+- Kilometers to start outside the US and UK, a km/h speed-limit sign, and Truck/RV sizes in meters and tonnes.
+- Search: house numbers after the street, accents and ß/ø/å ignored, English names found.
+- The map opens on the road data's area on a new device; USGS Topo marked US only.
+- New Help topics: Road data for other countries, Directions language.
+- No road data rebuild needed unless you add countries.
+
 ## 1.1.0 — 2026-12-24
 - ✏ Suggest a fix on every place card: gone or closed, wrong name or details (address, phone, hours, website, campground details), wrong spot, wrong kind of place. ➕ Add a missing place from a tap on the map.
 - Admins approve in ⚙ › Admin › ✏ Place fixes (Approve, Edit then approve, Turn down with a reason), with 🔔 notices both ways and a count on ⚙. An Admin's own fixes can be approved straight away.

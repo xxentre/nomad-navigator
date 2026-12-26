@@ -172,6 +172,7 @@ class TileRouter:
         self.folder = folder
         self.files = []
         self.world = None
+        self.alias = {}         # 1.2.0: file name -> state/country code, chosen in "This map is for…"
         self._sig = None
         self._lock = threading.Lock()
         self.refresh()
@@ -229,9 +230,24 @@ class TileRouter:
         for f in ([self.world] if self.world else []) + self.files:
             out.append({
                 "file": f.name, "size": f.size, "min_zoom": f.min_zoom, "max_zoom": f.max_zoom,
-                "bbox": f.bbox, "state": states.code_for_pmtiles(f.name),
+                "bbox": f.bbox, "state": self.code_of(f.name),
             })
         return out
 
+    def code_of(self, name):
+        c = self.alias.get(name) or states.code_for_pmtiles(name)
+        return c if c in states.STATES else None
+
     def state_codes(self):
-        return sorted({c for c in (states.code_for_pmtiles(f.name) for f in self.files) if c})
+        return sorted({c for c in (self.code_of(f.name) for f in self.files) if c})
+
+    def unmatched(self):
+        """Map files that don't belong to a known state or country (not world.pmtiles)."""
+        return [{"file": f.name, "bbox": f.bbox, "size": f.size} for f in self.files if not self.code_of(f.name)]
+
+    def bbox_of(self, codes=None):
+        """The area covered by the map files (of these codes, or all of them), [w, s, e, n]."""
+        bbs = [f.bbox for f in self.files if f.bbox and (codes is None or self.code_of(f.name) in codes)]
+        if not bbs:
+            return None
+        return [min(b[0] for b in bbs), min(b[1] for b in bbs), max(b[2] for b in bbs), max(b[3] for b in bbs)]

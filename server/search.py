@@ -441,6 +441,22 @@ def fold(s):
     return "".join(c for c in s if not unicodedata.combining(c)).lower()
 
 
+# 1.2.0: words in any alphabet (ß, ø, ł, Greek…), not only a-z
+_WORD_RE = re.compile(r"[^\W_]+")
+_TRANSLIT = {"ß": "ss", "ø": "o", "æ": "ae", "œ": "oe", "ł": "l", "đ": "d", "ð": "d", "þ": "th", "ı": "i"}
+
+
+def _letter_forms(tk):
+    """Other spellings of a typed word: 'strasse' also finds 'straße', 'straße' also 'strasse'."""
+    out = set()
+    t2 = "".join(_TRANSLIT.get(ch, ch) for ch in tk)
+    if t2 != tk:
+        out.add(t2)
+    if "ss" in tk:
+        out.add(tk.replace("ss", "ß"))
+    return out
+
+
 def cell_of(lat, lon):
     return (math.floor(lat * 50) + 5000) * 20000 + (math.floor(lon * 50) + 10000)
 
@@ -659,6 +675,10 @@ class Builder:
     def _state(self, osmium, db, code, path, towns, idx, nfiles, member_name=None):
         member_name = member_name or {}
         sname = states.STATES[code][0]
+        num_after = states.number_after_street(code)     # 1.2.0: "Hauptstraße 12" in much of the world
+
+        def addr_name(hn, street):
+            return "%s %s" % (street, hn) if num_after else "%s %s" % (hn, street)
         keys = ["name", "addr:housenumber", "place", "tourism"]
         camp_upd = []      # (info json, osm key) for campgrounds
         act_rows = []      # activity points from named trails
@@ -721,6 +741,9 @@ class Builder:
             loc = "%s %s %s" % (deg_token(lat, lon), code.lower(), sname.lower())
             cell = cell_of(lat, lon)
             name = t.get("name")
+            en = t.get("name:en")
+            if en and name and en != name:
+                loc += " " + " ".join(_WORD_RE.findall(fold(en)))   # 1.2.0: found by the English name too
             hn = t.get("addr:housenumber")
             street = t.get("addr:street")
             city = t.get("addr:city") or ""
@@ -728,7 +751,7 @@ class Builder:
 
             def place_line():
                 c = city or self._nearest_town(towns, lat, lon)
-                s = (c + ", " if c else "") + code
+                s = (c + ", " if c else "") + states.short(code)
                 return s + (" " + pc if pc else "")
 
             tour = t.get("tourism")
@@ -781,16 +804,16 @@ class Builder:
                     if cat:
                         label = CAT_LABEL.get(cat) or cat.split("=", 1)[1].replace("_", " ").capitalize()
                         if hn and street:
-                            l2 = "%s · %s %s, %s" % (label, hn, street, place_line())
+                            l2 = "%s · %s, %s" % (label, addr_name(hn, street), place_line())
                         else:
                             l2 = "%s · %s" % (label, place_line())
                         rows.append((key, KIND_FEATURE if feature else KIND_POI, cat, name, l2, loc, lat, lon,
                                      30 if feature else 20, cell))
                     elif hn and street:
-                        rows.append((key, KIND_ADDR, None, "%s %s" % (hn, street), place_line(), loc, lat, lon,
+                        rows.append((key, KIND_ADDR, None, addr_name(hn, street), place_line(), loc, lat, lon,
                                      60, cell))
             elif hn and street:
-                rows.append((key, KIND_ADDR, None, "%s %s" % (hn, street), place_line(), loc, lat, lon, 60, cell))
+                rows.append((key, KIND_ADDR, None, addr_name(hn, street), place_line(), loc, lat, lon, 60, cell))
 
             if len(rows) >= 50000:
                 db.executemany(ins, rows)
@@ -970,12 +993,12 @@ class Search:
 
     @staticmethod
     def _fts_expr(q):
-        toks = re.findall(r"[0-9a-z]+", fold(q))
+        toks = _WORD_RE.findall(fold(q))
         if not toks:
             return None, toks
         parts = []
         for i, tk in enumerate(toks):
-            forms = {tk} | _EXP.get(tk, set())
+            forms = {tk} | _EXP.get(tk, set()) | _letter_forms(tk)
             last = i == len(toks) - 1
             fs = []
             for f in sorted(forms):
@@ -1028,7 +1051,7 @@ class Search:
             except sqlite3.OperationalError:
                 pass
         qf = fold(q).strip()
-        starts_num = bool(toks and toks[0].isdigit())
+        starts_num = bool(toks and (toks[0].isdigit() or toks[-1].isdigit()))
         scored = []
         for r in rows:
             if r[1] == KIND_CAMP0:

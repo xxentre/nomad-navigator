@@ -48,7 +48,7 @@ const HELP = [
 <p>It's only as good as OpenStreetMap's mapping there: good in popular parks, thinner in remote ones. <b>Off-road / OHV</b> is a hint, not a list of legal routes; for where riding is allowed, check the Forest Service Motor Vehicle Use Map or local rules.</p>` },
   { id: 'layers', title: 'Map layers: USGS Topo, contours, relief, 3D', body: `
 <p>The <b>🗺</b> button on the map opens <b>Map layers</b>:</p>
-<ul><li><b>Map: Standard</b> (Project NOMAD's map) or <b>USGS Topo</b>, the USGS topographic map. USGS Topo shows only inside topo areas an Admin has downloaded; elsewhere the standard map shows, and a dashed line marks each area's edge.</li>
+<ul><li><b>Map: Standard</b> (Project NOMAD's map) or <b>USGS Topo</b>, the USGS topographic map. USGS Topo covers <b>the US only</b>, and shows only inside topo areas an Admin has downloaded; elsewhere the standard map shows, and a dashed line marks each area's edge.</li>
 <li><b>Contours</b> and <b>Shaded relief</b> are drawn over either map, with a <b>Strength</b> slider. <b>Contour spacing</b> 40 ft (heavier, labeled lines every 200 ft) or 20 ft, which shows more in flat desert; in meters if your units are metric.</li>
 <li><b>3D terrain</b> tilts the land up. Tilt with two fingers, right-drag, or the ⛰ button.</li></ul>
 <p><b>Contours, relief and 3D need elevation data</b> for the part of the map you're looking at. It comes from either of these:</p>
@@ -109,7 +109,7 @@ const HELP = [
 <li>⚙ › Voice &amp; tones: turn spoken directions on or off, pick a voice and its speed, and press ▶ Test.</li>
 <li>Choose a tone for: <b>before a turn</b>, <b>arriving</b>, <b>notices</b> and <b>rerouting</b>.</li>
 <li><b>Custom tones:</b> press <i>Upload a sound</i> and choose an mp3, wav, ogg or m4a file (up to 3 MB). It appears in every tone list. Only you can use your custom tones.</li>
-<li>Voices come from your device, so they work offline. The voices you can choose depend on the device.</li>
+<li>Voices come from your device, so they work offline. The voices you can choose depend on the device. The list shows the voices for your <b>Directions language</b> (⚙ › My settings).</li>
 </ul>
 <p>If you see the yellow “Click anywhere…” bar, the browser is blocking sound until you click or tap the page once.</p>` },
   { id: 'location', title: 'Your location (GPS)', body: `
@@ -234,6 +234,23 @@ const HELP = [
 <li>Notes need no account. They are <b>public</b>, so only the place, the fix and the note are sent, never names of people, folders or anything private. <b>see the text</b> shows exactly what would be sent, and you can edit it.</li>
 <li>Without internet the Notes wait (“📤 Waiting for internet”) and go out the next time nomad1 is online, or press <b>Send now</b>.</li>
 <li>Each fix shows its Note: open, or ✅ resolved once a mapper has dealt with it, with a link to it on openstreetmap.org.</li></ul>` },
+  { id: 'countries', title: 'Road data for other countries (Admins)', body: `
+<p>Nomad Navigator can route, search and navigate outside the US. In <b>⚙ › Admin › 🗺 Road data</b>, open <b>🌎 Other countries</b> and tick the ones you want, or press a <b>⭐ Popular</b> button (Canada, Mexico, United Kingdom, Germany, France, Australia…) or a group (<b>Pan-American</b>, <b>Western Europe</b>, <b>Scandinavia</b>). Then Apply changes.</p>
+<ul><li><b>Only what you tick is used.</b> Countries you don't choose take no disk, memory or download. You don't need any US states: a server in Germany can have Germany alone.</li>
+<li>States and countries are built into <b>one</b> network, so a route can cross a border (for example Arizona and Mexico).</li>
+<li><b>Big countries need big computers.</b> Each one shows its download size. Canada, France and Germany are several GB to download and need lots of memory to build, like the whole US. Build speed and the memory limits in the panel work the same way.</li>
+<li><b>Map pictures</b> come from Project NOMAD. Install the country's map in Project NOMAD's Maps page; it shows here with 🖼, and <b>Match my installed maps</b> picks it. If NOMAD named a map file in a way Nomad Navigator doesn't recognize, it is listed under <b>🖼 Map files not matched</b>: choose <b>This map is for…</b> once.</li>
+<li><b>Miles or km:</b> after the build, everyone who hasn't chosen their own units gets km, unless the road data is the US or the UK (miles). Each person can change it in ⚙ › My settings.</li>
+<li><b>Addresses</b> are searched the local way too: “Hauptstraße 12” and “12 Main St” both work, and accents don't matter (“Bogota” finds Bogotá, “Strasse” finds Straße).</li>
+<li><b>The map opens</b> on the road data's area for anyone using this device for the first time.</li>
+<li>USGS Topo maps and the Parks tab's US park lists are for the US. Contours, shaded relief, 3D and Hills data work everywhere.</li>
+<li>Updating, reminders and 🔎 Check for newer data work the same way for countries.</li></ul>` },
+  { id: 'dirlang', title: 'Directions language', body: `
+<p><b>⚙ › My settings › Directions language</b> sets the language of written turn-by-turn directions and of spoken directions, and the language of place names on the map where the map has them.</p>
+<ul><li>English, Español, Français, Deutsch, Italiano, Português, Nederlands, Svenska, Norsk, Dansk, Suomi, Polski, Čeština and Ελληνικά.</li>
+<li>Spoken directions need a voice in that language on your device. If your device has none, it uses the closest it has. ⚙ › Voice &amp; tones shows the voices for the chosen language.</li>
+<li>The rest of Nomad Navigator's buttons and Help stay in English.</li>
+<li>Each person chooses their own; it follows them to every device.</li></ul>` },
   { id: 'roadupdate', title: 'When to update road data (Admins)', body: `
 <p>Streets don't change much. New and closed businesses, new subdivisions and new roads are what slowly go out of date. Update the road data:</p>
 <ul><li><b>once or twice a year;</b></li>

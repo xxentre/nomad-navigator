@@ -1,3 +1,4 @@
+let CTRY_OPEN = false;
 'use strict';
 /* ⚙ Settings, Admin panels, Import/Export, About */
 let SET = null; // {modal, section}
@@ -46,15 +47,22 @@ function secMe(b) {
   const p = prefs();
   b.append(h('h2', {}, '👤 My settings'));
   if (!S.me) b.append(h('div', { class: 'note' }, 'You are not signed in; these settings are kept on this device only.'));
-  const units = h('select', { onchange: e => { savePrefs({ units: e.target.value }); renderPanel(); } }, h('option', { value: 'mi', selected: p.units === 'mi' }, 'Miles and feet'), h('option', { value: 'km', selected: p.units === 'km' }, 'Kilometers and meters'));
+  const units = h('select', { onchange: e => { savePrefs({ units: e.target.value, units_set: true }); renderPanel(); } }, h('option', { value: 'mi', selected: p.units === 'mi' }, 'Miles and feet'), h('option', { value: 'km', selected: p.units === 'km' }, 'Kilometers and meters'));
   const style = h('select', { onchange: async e => { await savePrefs({ map_style: e.target.value }); restyle(); } }, ...[['auto', 'Same as the device (light/dark)'], ['light', 'Light'], ['dark', 'Dark']].map(([v, l]) => h('option', { value: v, selected: p.map_style === v }, l)));
   const mode = h('select', { onchange: e => { savePrefs({ mode: e.target.value }); D.mode = e.target.value; renderPanel(); } }, ...MODES.map(([k, ic, l]) => h('option', { value: k, selected: p.mode === k }, ic + ' ' + l)));
   b.append(field('Distances', units), field('Map colors', style), field('Usual travel mode', mode));
+  const dl = h('select', { onchange: e => { savePrefs({ dir_lang: e.target.value }); Voice.load(); if (typeof restyle === 'function') restyle(); } });
+  for (const [v, t] of DIR_LANGS) dl.append(h('option', { value: v, selected: (p.dir_lang || 'en-US') === v }, t));
+  b.append(field(h('span', {}, 'Directions language', helpLink('dirlang')), dl));
   b.append(h('h3', {}, '🚚 Truck / RV', helpLink('truck')));
   const v = Object.assign({}, p.vehicle);
-  const num = (k, label, step) => field(label, h('input', { type: 'number', step, min: 0, value: v[k], onchange: e => { v[k] = +e.target.value; savePrefs({ vehicle: Object.assign({}, v) }); } }));
-  b.append(h('div', { class: 'row wrap' }, h('div', { class: 'grow' }, num('height_ft', 'Height (feet)', 0.5)), h('div', { class: 'grow' }, num('width_ft', 'Width (feet)', 0.5)),
-    h('div', { class: 'grow' }, num('length_ft', 'Length with trailer (feet)', 1)), h('div', { class: 'grow' }, num('weight_lb', 'Weight (pounds)', 500))));
+  // 1.2.0: stored in feet and pounds; shown in meters and tonnes for people who use km
+  const metric = p.units === 'km';
+  const num = (k, label, step, f) => field(label, h('input', { type: 'number', step, min: 0, value: f ? +(v[k] * f).toFixed(2) : v[k],
+    onchange: e => { v[k] = f ? +(+e.target.value / f).toFixed(2) : +e.target.value; savePrefs({ vehicle: Object.assign({}, v) }); } }));
+  const M = metric ? 0.3048 : 0, T = metric ? 0.000453592 : 0;
+  b.append(h('div', { class: 'row wrap' }, h('div', { class: 'grow' }, num('height_ft', metric ? 'Height (meters)' : 'Height (feet)', metric ? 0.1 : 0.5, M)), h('div', { class: 'grow' }, num('width_ft', metric ? 'Width (meters)' : 'Width (feet)', metric ? 0.1 : 0.5, M)),
+    h('div', { class: 'grow' }, num('length_ft', metric ? 'Length with trailer (meters)' : 'Length with trailer (feet)', metric ? 0.5 : 1, M)), h('div', { class: 'grow' }, num('weight_lb', metric ? 'Weight (tonnes)' : 'Weight (pounds)', metric ? 0.5 : 500, T))));
   b.append(h('h3', {}, '🗺 Map and lists', helpLink('categories')));
   const lz = h('select', { onchange: e => saveCatPrefs({ list_zoom: e.target.value }) }, h('option', { value: 'keep', selected: p.list_zoom !== 'zoom' }, 'Keep my zoom (just move the map there)'), h('option', { value: 'zoom', selected: p.list_zoom === 'zoom' }, 'Zoom in to it'));
   const cf = h('select', { onchange: e => { saveCatPrefs({ cat_folded: e.target.value === 'fold' }); renderCatList(); } }, h('option', { value: 'show', selected: !p.cat_folded }, 'Show the list'), h('option', { value: 'fold', selected: !!p.cat_folded }, 'Start folded (only the points on the map)'));
@@ -379,7 +387,7 @@ async function secRoad(b) {
       if (R.fixes_retire) status.append(h('div', { class: 'note' }, `✏ OpenStreetMap now has ${R.fixes_retire} of your place fix${R.fixes_retire === 1 ? '' : 'es'} itself. `,
         h('a', { href: '#', onclick: e => { e.preventDefault(); FX_TAB = 'approved'; showSection('fixes'); } }, 'Review and retire them')));
     } else if (!(job && job.state === 'running')) {
-      status.append(h('div', { class: 'note warn' }, 'No road data yet. Choose states below and press Apply changes. Downloading needs internet; after that nothing does.'));
+      status.append(h('div', { class: 'note warn' }, 'No road data yet. Choose states or countries below and press Apply changes. Downloading needs internet; after that nothing does.'));
     }
   };
 
@@ -387,10 +395,18 @@ async function secRoad(b) {
     picker.innerHTML = '';
     const running = R.job && R.job.state === 'running';
     picker.append(h('div', { class: 'actions' },
-      h('button', { onclick: () => { chosen = new Set(Object.keys(stInfo)); renderPicker(); } }, '🇺🇸 Whole US'),
-      h('button', { onclick: () => { chosen = new Set(R.installed_maps); renderPicker(); }, title: 'The states Project NOMAD has map pictures for' }, '🖼 Match my installed maps (' + R.installed_maps.length + ')'),
+      h('button', { onclick: () => { chosen = new Set([...chosen].filter(c => !(R.us_codes || []).includes(c)).concat(R.us_codes || Object.keys(stInfo))); renderPicker(); } }, '🇺🇸 Whole US'),
+      h('button', { onclick: () => { chosen = new Set(R.installed_maps); renderPicker(); }, title: 'The states and countries Project NOMAD has map pictures for' }, '🖼 Match my installed maps (' + R.installed_maps.length + ')'),
       h('button', { onclick: () => { chosen = new Set(); renderPicker(); } }, 'Clear')));
-    for (const reg of R.regions) {
+    // 1.2.0: other countries — popular ones and one-tap groups
+    if (R.popular) {
+      const pop = h('div', { class: 'actions', style: { flexWrap: 'wrap' } }, h('span', { class: 'small muted' }, '⭐ Popular:'));
+      for (const c of R.popular) pop.append(h('button', { class: 'small' + (chosen.has(c) ? ' primary' : ''), onclick: () => { chosen.has(c) ? chosen.delete(c) : chosen.add(c); CTRY_OPEN = true; renderPicker(); } }, stInfo[c].name.split(' (')[0]));
+      for (const sc of R.shortcuts || []) pop.append(h('button', { class: 'small', title: sc.states.map(c => stInfo[c].name).join(', '), onclick: () => { const all = sc.states.every(c => chosen.has(c)); sc.states.forEach(c => all ? chosen.delete(c) : chosen.add(c)); CTRY_OPEN = true; renderPicker(); } }, sc.name));
+      pop.append(helpLink('countries'));
+      picker.append(pop);
+    }
+    const regionBox = reg => {
       const all = reg.states.every(c => chosen.has(c));
       const some = reg.states.some(c => chosen.has(c));
       const box = h('input', { type: 'checkbox', checked: all, onchange: e => { reg.states.forEach(c => e.target.checked ? chosen.add(c) : chosen.delete(c)); renderPicker(); } });
@@ -403,7 +419,32 @@ async function secRoad(b) {
           h('span', {}, s.name), R.installed_maps.includes(c) ? h('span', { title: 'Project NOMAD has map pictures for this state' }, '🖼') : null,
           h('span', { class: 'sz' }, (R.remote_sizes[c] ? '' : '≈') + fmtBytes(mb(c)))));
       }
-      picker.append(h('div', { class: 'region' }, h('label', { class: 'rh' }, box, h('span', { class: 'grow' }, reg.name), h('span', { class: 'small muted' }, fmtBytes(regSize))), sts));
+      return h('div', { class: 'region' }, h('label', { class: 'rh' }, box, h('span', { class: 'grow' }, reg.name), h('span', { class: 'small muted' }, fmtBytes(regSize))), sts);
+    };
+    for (const reg of R.regions) picker.append(regionBox(reg));
+    if (R.country_regions) {
+      const nC = R.country_regions.reduce((n, r) => n + r.states.filter(c => chosen.has(c)).length, 0);
+      const open = CTRY_OPEN || nC > 0;
+      const head = h('div', { class: 'region', style: { cursor: 'pointer' }, onclick: () => { CTRY_OPEN = !open; renderPicker(); } },
+        h('div', { class: 'rh' }, h('span', { class: 'grow' }, (open ? '▾ ' : '▸ ') + '🌎 Other countries' + (nC ? ` (${nC} chosen)` : '')),
+          h('span', { class: 'small muted' }, 'Canada, Mexico, Central & South America, Europe, Australia & NZ, southern Africa')));
+      picker.append(head);
+      if (open) {
+        picker.append(h('div', { class: 'tiny muted', style: { margin: '-4px 0 6px' } }, 'Only what you tick is downloaded and built. Countries and US states are built into one network, so routes cross borders. USGS Topo maps cover the US only; contours, relief and 3D work everywhere.'));
+        for (const reg of R.country_regions) picker.append(regionBox(reg));
+      }
+    }
+    // 1.2.0: NOMAD map files whose name isn't recognized
+    if (R.unmatched_maps && R.unmatched_maps.length) {
+      const um = h('div', { class: 'note' }, h('b', {}, '🖼 Map files not matched'), helpLink('countries'),
+        h('div', { class: 'tiny muted' }, 'Project NOMAD has these map files, but their names don\'t say which state or country they are. Choose one, so "Match my installed maps" includes them.'));
+      const opts = [['', 'This map is for…']].concat(Object.values(stInfo).map(s => [s.code, s.name]).sort((a, b) => a[1].localeCompare(b[1])));
+      for (const f of R.unmatched_maps) {
+        const sel = h('select', { style: { width: 'auto' }, onchange: async e => { const r = await api('/api/admin/road/map_alias', { body: { file: f.file, code: e.target.value } }); Object.assign(R, r); renderPicker(); } });
+        for (const [v, t] of opts) sel.append(h('option', { value: v, selected: (R.map_alias || {})[f.file] === v }, t));
+        um.append(h('div', { class: 'row', style: { gap: '8px', alignItems: 'center', marginTop: '4px' } }, h('code', { class: 'small' }, f.file), sel));
+      }
+      picker.append(um);
     }
     const codes = [...chosen];
     const dl = codes.reduce((s, c) => s + mb(c), 0);
@@ -413,7 +454,7 @@ async function secRoad(b) {
     picker.append(h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: keep, onchange: e => { keep = e.target.checked; renderPicker(); } }), h('span', {}, 'Keep downloads', h('div', { class: 'tiny muted' }, 'Keeps the state files so later changes rebuild faster. Uses the download size again on disk.'))));
     const need = dl * (keep ? 2 : 1) + built * 2 + (hills ? hillsMb : 0);
     const tot = h('div', { class: 'totals' },
-      h('span', {}, 'States chosen'), h('b', {}, codes.length),
+      h('span', {}, 'States and countries chosen'), h('b', {}, codes.length),
       h('span', {}, 'Download (needs internet)'), h('b', {}, fmtBytes(dl)),
       h('span', {}, 'Road data kept (routing + search, estimate)'), h('b', {}, fmtBytes(built)),
       hills ? h('span', {}, 'Hills data') : null, hills ? h('b', {}, fmtBytes(hillsMb)) : null,

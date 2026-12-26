@@ -1,6 +1,11 @@
 'use strict';
 /* Nomad Navigator — shared helpers, state, sounds, voice */
-const PAGE_VERSION = '1.1.0';
+const PAGE_VERSION = '1.2.0';
+
+// 1.2.0: languages for written and spoken directions
+const DIR_LANGS = [['en-US', 'English (US)'], ['en-GB', 'English (UK)'], ['es-ES', 'Español'], ['fr-FR', 'Français'], ['de-DE', 'Deutsch'],
+  ['it-IT', 'Italiano'], ['pt-PT', 'Português (Portugal)'], ['pt-BR', 'Português (Brasil)'], ['nl-NL', 'Nederlands'], ['sv-SE', 'Svenska'],
+  ['nb-NO', 'Norsk'], ['da-DK', 'Dansk'], ['fi-FI', 'Suomi'], ['pl-PL', 'Polski'], ['cs-CZ', 'Čeština'], ['el-GR', 'Ελληνικά']];
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -31,7 +36,7 @@ const S = {
 };
 
 const GUEST_PREFS = {
-  units: 'mi', map_style: 'auto', voice: true, voice_name: '', voice_rate: 1,
+  units: 'mi', units_set: false, dir_lang: 'en-US', map_style: 'auto', voice: true, voice_name: '', voice_rate: 1,
   tones: { turn: 'chime', arrive: 'bell', notice: 'ping', reroute: 'double' }, tone_volume: 0.8,
   location_source: 'browser', usb_baud: 9600, mode: 'car',
   avoid: { highways: false, tolls: false, ferries: false, unpaved: false },
@@ -332,17 +337,21 @@ function toneOptions(selected) {
 /* ---------- voice ---------- */
 const Voice = {
   voices: [],
-  load() { try { this.voices = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang) || !v.lang); } catch { this.voices = []; } },
+  // 1.2.0: voices for the chosen directions language
+  load() { try { const lp = (prefs().dir_lang || 'en-US').slice(0, 2).toLowerCase(); this.voices = speechSynthesis.getVoices().filter(v => (v.lang || '').toLowerCase().startsWith(lp) || !v.lang); } catch { this.voices = []; } },
   say(text, force) {
     const p = prefs();
     if (!text || (!p.voice && !force) || !('speechSynthesis' in window)) return;
     try {
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      const v = speechSynthesis.getVoices().find(v => v.name === p.voice_name);
+      const lang = p.dir_lang || 'en-US', lp = lang.slice(0, 2).toLowerCase();
+      const all = speechSynthesis.getVoices();
+      let v = all.find(v => v.name === p.voice_name);
+      if (!v || !(v.lang || '').toLowerCase().startsWith(lp)) v = all.find(x => (x.lang || '').toLowerCase() === lang.toLowerCase()) || all.find(x => (x.lang || '').toLowerCase().startsWith(lp)) || v;
       if (v) u.voice = v;
       u.rate = p.voice_rate || 1;
-      u.lang = v?.lang || 'en-US';
+      u.lang = v?.lang || lang;
       speechSynthesis.speak(u);
     } catch { /* no voice */ }
   },

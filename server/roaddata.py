@@ -302,6 +302,21 @@ class RoadData:
         }
 
     # ---------------- remote sizes ----------------
+    @staticmethod
+    def _head(c, timeout=8):
+        """HEAD a state's or country's download (1.2.0: tries Geofabrik's other address form on 404)."""
+        last = None
+        for url in [states.url_for(c)] + states.url_alternates(c):
+            try:
+                req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": UA})
+                with urllib.request.urlopen(req, timeout=timeout) as r:
+                    return r.headers
+            except urllib.error.HTTPError as e:
+                last = e
+                if e.code != 404:
+                    raise
+        raise last
+
     def check_sizes(self, codes):
         """HEAD each state file to learn its real size (background, needs internet)."""
         if time.time() - self._sizes_checked < 3600:
@@ -311,13 +326,13 @@ class RoadData:
         def run():
             for c in codes:
                 try:
-                    req = urllib.request.Request(states.url_for(c), method="HEAD", headers={"User-Agent": UA})
-                    with urllib.request.urlopen(req, timeout=8) as r:
-                        n = int(r.headers.get("Content-Length") or 0)
-                        if n:
-                            self.remote_sizes[c] = n
+                    n = int(self._head(c).get("Content-Length") or 0)
+                    if n:
+                        self.remote_sizes[c] = n
+                except urllib.error.HTTPError:
+                    continue        # that one file isn't there; the others may be
                 except Exception:
-                    break
+                    break           # no internet
         threading.Thread(target=run, daemon=True).start()
 
     # ---------------- 1.0.9: is there newer data? ----------------
@@ -330,10 +345,9 @@ class RoadData:
             return out
         for c in codes:
             try:
-                req = urllib.request.Request(states.url_for(c), method="HEAD", headers={"User-Agent": UA})
-                with urllib.request.urlopen(req, timeout=8) as r:
-                    lm = r.headers.get("Last-Modified")
-                    n = int(r.headers.get("Content-Length") or 0)
+                hd = self._head(c)
+                lm = hd.get("Last-Modified")
+                n = int(hd.get("Content-Length") or 0)
                 d = ""
                 if lm:
                     try:
@@ -583,7 +597,7 @@ class RoadData:
                 json.dump(meta, f)
             self._activate(bdir, meta)
             ok = True
-            msg = "Done: %d states, %s search entries." % (len(codes), f"{count:,}")
+            msg = "Done: %d state%s/countr%s, %s search entries." % (len(codes), "" if len(codes) == 1 else "s", "y" if len(codes) == 1 else "ies", f"{count:,}")
         except Cancelled:
             msg = "Cancelled. The road data you had before is still in use."
         except InterruptedError:
@@ -632,6 +646,11 @@ class RoadData:
         self.current = meta
         self.search.open(os.path.join(bdir, "search.sqlite"))
         self.start_service()
+        if getattr(self, "on_activate", None):
+            try:
+                self.on_activate(meta)
+            except Exception:
+                pass
         if old and old["id"] != meta["id"]:
             shutil.rmtree(os.path.join(BUILDS, old["id"]), ignore_errors=True)
 
@@ -670,7 +689,8 @@ class RoadData:
                           pct=base + weight * done / total)
                 continue
             part = dest + ".part"
-            url = states.url_for(c)
+            urls = [states.url_for(c)] + states.url_alternates(c)
+            url = urls[0]
             for attempt in range(5):
                 self._check()
                 have = os.path.getsize(part) if os.path.exists(part) else 0
@@ -712,6 +732,10 @@ class RoadData:
                     raise
                 except Exception as e:
                     self._log("download %s attempt %d failed: %s" % (c, attempt + 1, e))
+                    if getattr(e, "code", None) == 404 and url in urls and urls.index(url) + 1 < len(urls):
+                        url = urls[urls.index(url) + 1]     # 1.2.0: Geofabrik's other address form
+                        self._log("trying %s" % url)
+                        continue
                     if attempt == 4:
                         raise RuntimeError("couldn't download %s from download.geofabrik.de (%s). "
                                            "Downloading needs internet" % (name, e))
@@ -937,7 +961,7 @@ class RoadData:
     def export_name(self, hills):
         cur = self.current
         codes = cur.get("states") or []
-        label = "US" if set(codes) >= set(states.STATES) else (
+        label = "US" if set(codes) >= set(states.US_CODES) and len(codes) == len(states.US_CODES) else (
             "-".join(codes) if len(codes) <= 6 else "%d-states" % len(codes))
         return "nomad-navigator-roaddata-%s%s-%s.tar" % (label, "-hills" if hills else "",
                                                         time.strftime("%Y-%m-%d"))
@@ -1195,6 +1219,11 @@ COSTING = {"car": "auto", "truck": "truck", "motorcycle": "motorcycle", "bike": 
            "walk": "pedestrian", "scooter": "motor_scooter"}
 
 
+# 1.2.0: languages for spoken and written directions (Valhalla's own translations)
+DIR_LANGS = ("en-US", "en-GB", "es-ES", "fr-FR", "de-DE", "it-IT", "pt-PT", "pt-BR", "nl-NL", "sv-SE", "nb-NO", "da-DK",
+             "fi-FI", "pl-PL", "cs-CZ", "el-GR")
+
+
 def build_route_request(body, prefs_units="mi", hills_data=False):
     mode = body.get("mode", "car")
     costing = COSTING.get(mode, "auto")
@@ -1236,7 +1265,8 @@ def build_route_request(body, prefs_units="mi", hills_data=False):
             loc["heading_tolerance"] = 60
         locs.append(loc)
     req = {"locations": locs, "costing": costing, "costing_options": {costing: opts},
-           "directions_options": {"units": "miles" if prefs_units == "mi" else "kilometers", "language": "en-US"},
+           "directions_options": {"units": "miles" if prefs_units == "mi" else "kilometers",
+                                  "language": body.get("language") if body.get("language") in DIR_LANGS else "en-US"},
            "id": "nn"}
     if body.get("alternates") and len(locs) == 2:
         req["alternates"] = 2

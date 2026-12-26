@@ -1,3 +1,36 @@
+/* 1.2.0: the few phrases the app adds around the routing engine's own (translated) directions */
+function plural3(n, one, few, many) { const a = Math.abs(n) % 100, b = a % 10; return n === 1 ? one : (b >= 2 && b <= 4 && (a < 10 || a >= 20)) ? few : many; }
+function navNum(x, lang) { return Number.isInteger(x) ? String(x) : x.toLocaleString(lang); }
+function mkUnits(lang, w) {
+  // w: [mile, miles, feet, km1, kms, meters]; returns (meters, imperial) -> spoken distance
+  return (m, mi) => {
+    if (mi) { const v = m / 1609.344; if (v >= 0.4) { const x = Math.round(v * 2) / 2 || 0.5; return navNum(x, lang) + ' ' + (x === 1 ? w[0] : w[1]); } return Math.round(m * 3.28084 / 100) * 100 + ' ' + w[2]; }
+    if (m >= 1000) { const x = Math.round(m / 500) / 2; return navNum(x, lang) + ' ' + (typeof w[3] === 'function' ? w[3](x) : (x === 1 ? w[3] : w[4])); }
+    const x = Math.round(m / 50) * 50; return x + ' ' + (typeof w[5] === 'function' ? w[5](x) : w[5]);
+  };
+}
+const NAV_TXT = {
+  en: { arrived: 'You have arrived at your destination.', reroute: 'Rerouting.', then: 'Then', inx: (d, t) => 'In ' + d + ', ' + t },
+  es: { arrived: 'Ha llegado a su destino.', reroute: 'Recalculando la ruta.', then: 'Luego', inx: (d, t) => 'En ' + d + ', ' + t, u: mkUnits('es', ['milla', 'millas', 'pies', 'kilómetro', 'kilómetros', 'metros']) },
+  fr: { arrived: 'Vous êtes arrivé à destination.', reroute: 'Recalcul de l\'itinéraire.', then: 'Puis', inx: (d, t) => 'Dans ' + d + ', ' + t, u: mkUnits('fr', ['mile', 'miles', 'pieds', 'kilomètre', 'kilomètres', 'mètres']) },
+  de: { arrived: 'Sie haben Ihr Ziel erreicht.', reroute: 'Route wird neu berechnet.', then: 'Dann', keepCase: true, inx: (d, t) => 'In ' + d + ' ' + t.charAt(0).toLowerCase() + t.slice(1), u: mkUnits('de', ['Meile', 'Meilen', 'Fuß', 'Kilometer', 'Kilometern', 'Metern']) },
+  it: { arrived: 'Sei arrivato a destinazione.', reroute: 'Ricalcolo del percorso.', then: 'Poi', inx: (d, t) => 'Tra ' + d + ', ' + t, u: mkUnits('it', ['miglio', 'miglia', 'piedi', 'chilometro', 'chilometri', 'metri']) },
+  pt: { arrived: 'Chegou ao seu destino.', reroute: 'A recalcular a rota.', then: 'Depois', inx: (d, t) => 'Daqui a ' + d + ', ' + t, u: mkUnits('pt', ['milha', 'milhas', 'pés', 'quilómetro', 'quilómetros', 'metros']) },
+  'pt-br': { arrived: 'Você chegou ao seu destino.', reroute: 'Recalculando a rota.', then: 'Depois', inx: (d, t) => 'Em ' + d + ', ' + t, u: mkUnits('pt-BR', ['milha', 'milhas', 'pés', 'quilômetro', 'quilômetros', 'metros']) },
+  nl: { arrived: 'U bent op uw bestemming aangekomen.', reroute: 'Route wordt opnieuw berekend.', then: 'Daarna', inx: (d, t) => 'Over ' + d + ', ' + t, u: mkUnits('nl', ['mijl', 'mijl', 'voet', 'kilometer', 'kilometer', 'meter']) },
+  sv: { arrived: 'Du har nått ditt mål.', reroute: 'Beräknar ny rutt.', then: 'Sedan', inx: (d, t) => 'Om ' + d + ', ' + t, u: mkUnits('sv', ['mile', 'miles', 'fot', 'kilometer', 'kilometer', 'meter']) },
+  nb: { arrived: 'Du har kommet frem til målet.', reroute: 'Beregner ny rute.', then: 'Deretter', inx: (d, t) => 'Om ' + d + ', ' + t, u: mkUnits('nb', ['mile', 'miles', 'fot', 'kilometer', 'kilometer', 'meter']) },
+  da: { arrived: 'Du er ankommet til din destination.', reroute: 'Beregner ny rute.', then: 'Derefter', inx: (d, t) => 'Om ' + d + ', ' + t, u: mkUnits('da', ['mile', 'miles', 'fod', 'kilometer', 'kilometer', 'meter']) },
+  fi: { arrived: 'Olet saapunut määränpäähän.', reroute: 'Lasketaan reittiä uudelleen.', then: 'Sitten', inx: (d, t) => d + ' päästä ' + t, u: mkUnits('fi', ['mailin', 'mailin', 'jalan', 'kilometrin', 'kilometrin', 'metrin']) },
+  pl: { arrived: 'Dotarłeś do celu.', reroute: 'Wyznaczanie nowej trasy.', then: 'Potem', inx: (d, t) => 'Za ' + d + ' ' + t, u: mkUnits('pl', ['milę', 'mil', 'stóp', x => Number.isInteger(x) ? plural3(x, 'kilometr', 'kilometry', 'kilometrów') : 'kilometra', 'kilometrów', x => plural3(x, 'metr', 'metry', 'metrów')]) },
+  cs: { arrived: 'Dorazili jste do cíle.', reroute: 'Přepočítávám trasu.', then: 'Potom', inx: (d, t) => 'Za ' + d + ' ' + t, u: mkUnits('cs', ['míli', 'mil', 'stop', x => Number.isInteger(x) ? plural3(x, 'kilometr', 'kilometry', 'kilometrů') : 'kilometru', 'kilometrů', x => plural3(x, 'metr', 'metry', 'metrů')]) },
+  el: { arrived: 'Φτάσατε στον προορισμό σας.', reroute: 'Επανυπολογισμός διαδρομής.', then: 'Μετά', inx: (d, t) => 'Σε ' + d + ', ' + t, u: mkUnits('el', ['μίλι', 'μίλια', 'πόδια', 'χιλιόμετρο', 'χιλιόμετρα', 'μέτρα']) },
+};
+function navT() {
+  const l = (prefs().dir_lang || 'en-US').toLowerCase();
+  return NAV_TXT[l] || NAV_TXT[l.slice(0, 2)] || NAV_TXT.en;
+}
+
 'use strict';
 /* Location sources (browser GPS, USB GPS via Web Serial, Android app bridge) and live navigation */
 const Loc = {
@@ -290,7 +323,7 @@ const Nav = {
       if (!this.arrived) {
         this.arrived = true;
         Sound.event('arrive');
-        this.say('You have arrived at your destination.');
+        this.say(navT().arrived);
         $('#n-instr').textContent = 'You have arrived 🏁'; $('#n-dist').textContent = ''; $('#n-arrow').textContent = '🏁'; $('#n-then').textContent = '';
         setTimeout(() => { if (this.active && this.arrived) this.stop(); }, 8000);
       }
@@ -302,7 +335,7 @@ const Nav = {
     $('#n-dist').textContent = fmtDist(dist);
     $('#n-instr').textContent = m.instruction;
     const nx = mans[k + 1];
-    $('#n-then').textContent = nx && (r.cum[nx.b] - r.cum[m.b]) < 400 ? 'Then ' + manIcon(nx.type) + ' ' + nx.instruction : '';
+    $('#n-then').textContent = nx && (r.cum[nx.b] - r.cum[m.b]) < 400 ? navT().then + ' ' + manIcon(nx.type) + ' ' + nx.instruction : '';
 
     // time remaining
     const prev = mans[k - 1];
@@ -318,6 +351,7 @@ const Nav = {
     $('#n-speed').textContent = f.speed != null ? Math.round(shown) : '–';
     const lim = this.limits.find(x => this.idx >= x[0] && this.idx < x[1]);
     const le = $('#n-limit');
+    if (le) le.classList.toggle('round', prefs().units === 'km');
     if (lim && !walkish) {
       const lv = prefs().units === 'mi' ? Math.round(lim[2] / 1.609344 / 5) * 5 : lim[2];
       le.classList.remove('hidden'); $('b', le).textContent = lv; le.classList.toggle('over', shown > lv + 4);
@@ -333,7 +367,7 @@ const Nav = {
     if (!st.far && dist <= far && dist > near * 1.6 && segLen > far * 1.2) {
       st.far = true;
       const txt = m.verbal_transition_alert_instruction || m.verbal_pre_transition_instruction;
-      if (txt) this.say('In ' + this.spoken(dist) + ', ' + txt.charAt(0).toLowerCase() + txt.slice(1));
+      if (txt) this.say(navT().inx(this.spoken(dist), navT().keepCase ? txt : txt.charAt(0).toLowerCase() + txt.slice(1)));
     }
     if (!st.near && dist <= near) {
       st.near = true;
@@ -353,6 +387,8 @@ const Nav = {
   },
 
   spoken(m) {
+    const T = navT();
+    if (T.u) return T.u(m, prefs().units === 'mi');
     if (prefs().units === 'mi') {
       const mi = m / 1609.344;
       if (mi >= 0.9) return (mi < 1.5 ? 'one' : Math.round(mi * 2) / 2) + (mi < 1.5 ? ' mile' : ' miles');
@@ -373,12 +409,12 @@ const Nav = {
     const rest = stops.slice(leg + 1);
     const p = prefs();
     try {
-      const res = await api('/api/route', { body: { stops: [{ lat: f.lat, lon: f.lon, heading: f.heading }].concat(rest), mode: D.mode, avoid: D.avoid, vehicle: p.vehicle, hills: D.hills } });
+      const res = await api('/api/route', { body: { stops: [{ lat: f.lat, lon: f.lon, heading: f.heading }].concat(rest), mode: D.mode, avoid: D.avoid, vehicle: p.vehicle, hills: D.hills, language: p.dir_lang || 'en-US' } });
       const r = processRoute(res.routes[0]);
       D.stops = [{ name: 'My location', lat: f.lat, lon: f.lon, me: true }].concat(rest);
       D.routes = [r]; D.sel = 0; this.route = r; this.idx = 0; this.prog = 0; this.said = {};
       drawRoutes(); drawStops(); this.fetchLimits();
-      this.say('Rerouting. ' + (r.mans[0]?.verbal_pre_transition_instruction || ''));
+      this.say(navT().reroute + ' ' + (r.mans[0]?.verbal_pre_transition_instruction || ''));
       this.msg('New route', 2500);
     } catch (e) { this.msg('Couldn\'t reroute: ' + e.message, 5000); }
     this.rerouting = false;

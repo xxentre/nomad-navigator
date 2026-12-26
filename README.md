@@ -1,6 +1,6 @@
 # Nomad Navigator
 
-Offline maps, search, routing and turn-by-turn spoken directions for the whole United States, as a custom app for [Project NOMAD](https://www.projectnomad.us/). Everything runs on your own NOMAD server; once the road data is built, no internet is needed.
+Offline maps, search, routing and turn-by-turn spoken directions for the whole United States and 48 other countries and territories, as a custom app for [Project NOMAD](https://www.projectnomad.us/). Everything runs on your own NOMAD server; once the road data is built, no internet is needed.
 
 ## Features
 
@@ -24,7 +24,8 @@ Offline maps, search, routing and turn-by-turn spoken directions for the whole U
 - ✏ Suggest a fix for wrong or missing places, approved by an Admin, with optional OpenStreetMap Notes
 
 **Looking after it**
-- Road data built on your own server, for one state, a region or the whole US, with a reminder when it gets old and a check for newer data
+- Directions in 14 languages, kilometers or miles
+- Road data built on your own server, for one state, a region, the whole US, or other countries (Canada, Mexico, Central and South America, Europe, Australia and New Zealand, southern Africa), with or without the US, with a reminder when it gets old and a check for newer data
 - Export road data to set up another computer without a big build
 - Full Backup / Restore and automatic nightly backups (newest 5 kept)
 - Built-in Help with search (works offline), and About with every version
@@ -33,7 +34,7 @@ Offline maps, search, routing and turn-by-turn spoken directions for the whole U
 
 - **Project NOMAD** on a 64-bit Intel/AMD (x86_64) computer, with Docker.
 - **The map pictures come from Project NOMAD's own maps.** Nomad Navigator reads the states you've already downloaded in NOMAD's Maps Manager (`/opt/project-nomad/storage/maps`), shared read-only, so nothing is copied or downloaded twice. States without NOMAD maps still get search and routing, on a rough world map.
-- **Road data for search and routing is Nomad Navigator's own.** An Admin builds it once in ⚙ › Admin › 🗺 Road data, for one state, a region or the whole US. That needs internet while downloading (about 11 GB for the whole US); after that, everything works offline.
+- **Road data for search and routing is Nomad Navigator's own.** An Admin builds it once in ⚙ › Admin › 🗺 Road data, for one state, a region, the whole US or other countries. That needs internet while downloading (about 11 GB for the whole US); after that, everything works offline.
 - Memory: 4 GB for everyday use; more while building road data (see System requirements in the directions).
 
 ## Install

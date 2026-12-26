@@ -26,18 +26,21 @@ function buildStyle() {
         attribution: '© <a href="https://openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors · Protomaps',
       },
     },
-    layers: basemaps.layers('protomaps', basemaps.namedFlavor(flavor), { lang: 'en' }),
+    layers: basemaps.layers('protomaps', basemaps.namedFlavor(flavor), { lang: ((prefs().dir_lang || 'en').slice(0, 2)) }),
   };
 }
 
 function initMap() {
-  const view = lsGet('view', { center: [-98.5, 39.5], zoom: 3.6 });
+  const saved = lsGet('view', null);
+  const view = saved || { center: [-98.5, 39.5], zoom: 3.6 };
   map = new maplibregl.Map({
     container: 'map', style: buildStyle(), center: view.center, zoom: view.zoom, bearing: 0, pitch: 0,
     attributionControl: { compact: true }, canvasContextAttributes: { preserveDrawingBuffer: true },
     maxPitch: 70, dragRotate: true,
   });
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+  // 1.2.0: first visit on this device: open on the road data's (or the installed maps') area, not on the US
+  if (!saved && S.boot?.home) { const b = S.boot.home; try { map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 30, duration: 0, maxZoom: 9 }); } catch { /* bad box */ } }
   map.addControl(new maplibregl.ScaleControl({ unit: prefs().units === 'mi' ? 'imperial' : 'metric' }), 'bottom-left');
   map.on('style.load', addOverlays);
   map.on('click', onMapClick);

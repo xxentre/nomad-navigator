@@ -390,7 +390,7 @@ async function doRoute({ fit = true } = {}) {
   D.busy = true; D.err = ''; renderPanel();
   try {
     const p = prefs();
-    const r = await api('/api/route', { body: { stops, mode: D.mode, avoid: D.avoid, vehicle: p.vehicle, alternates: stops.length === 2, hills: D.hills, units: p.units } });
+    const r = await api('/api/route', { body: { stops, mode: D.mode, avoid: D.avoid, vehicle: p.vehicle, alternates: stops.length === 2, hills: D.hills, units: p.units, language: p.dir_lang || 'en-US' } });
     if (my !== D.seq) return;
     D.routes = r.routes.map(processRoute); D.sel = 0;
     drawRoutes();

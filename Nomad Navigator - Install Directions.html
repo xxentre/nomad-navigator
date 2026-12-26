@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nomad Navigator 1.1.0 - Install Directions</title>
+<title>Nomad Navigator 1.2.0 - Install Directions</title>
 <style>
 body{font:16px/1.55 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;max-width:900px;margin:0 auto;padding:24px 20px 80px;color:#17202c;background:#fff}
 h1{font-size:28px;border-bottom:3px solid #1f6feb;padding-bottom:8px} h2{font-size:22px;margin-top:36px;border-bottom:1px solid #d8dee7;padding-bottom:4px} h3{font-size:18px;margin-top:24px}
@@ -12,11 +12,12 @@ table{border-collapse:collapse;margin:10px 0;width:100%} td,th{border:1px solid 
 hr{border:0;border-top:1px solid #d8dee7;margin:30px 0} a{color:#1f6feb}
 @media print{.copy{display:none}}
 </style></head><body>
-<h1>Nomad Navigator 1.1.0: Build and Install on nomad1</h1>
-<p>Nomad Navigator finds <strong>addresses, businesses and places</strong>, plans <strong>routes</strong> and gives <strong>turn-by-turn spoken directions</strong> for the whole United States, all on nomad1 with <strong>no internet</strong> once the road data is built. It works in a browser on computers, phones and tablets.</p>
+<h1>Nomad Navigator 1.2.0: Build and Install on nomad1</h1>
+<p>Nomad Navigator finds <strong>addresses, businesses and places</strong>, plans <strong>routes</strong> and gives <strong>turn-by-turn spoken directions</strong> for the whole United States, and for <strong>48 other countries and territories</strong> (Canada, Mexico, Central and South America, Europe, Australia and New Zealand, southern Africa), all on nomad1 with <strong>no internet</strong> once the road data is built. It works in a browser on computers, phones and tablets.</p>
 <ul>
 <li><strong>Map pictures</strong> come straight from Project NOMAD's own map files (the states you downloaded in NOMAD's Maps Manager). They're shared read-only and never copied.</li>
-<li><strong>Routing and search data</strong> are Nomad Navigator's own. An Admin builds them once in <strong>⚙ › Admin › 🗺 Road data</strong>, choosing states one by one, by region, or the whole US. Downloading them needs internet; nothing else does.</li>
+<li><strong>Routing and search data</strong> are Nomad Navigator's own. An Admin builds them once in <strong>⚙ › Admin › 🗺 Road data</strong>, choosing states one by one, by region, the whole US, or other countries (with or without any US states). Downloading them needs internet; nothing else does.</li>
+<li><strong>Directions in 14 languages</strong> (English, Español, Français, Deutsch, Italiano, Português, Nederlands, Svenska, Norsk, Dansk, Suomi, Polski, Čeština, Ελληνικά), chosen by each person.</li>
 <li><strong>Travel modes:</strong> car, truck/RV (height, width, length and weight limits), motorcycle, bike, walking/hiking trails and scooter.</li>
 <li><strong>People with PINs</strong>, private places, <strong>shared folders</strong> (Can edit / Can view) and <strong>Send to…</strong>.</li>
 <li><strong>My Location</strong> in the browser over <strong>https://nomad1:8590</strong> (nomad1's own certificate), or from a <strong>USB GPS receiver</strong> on a computer. An Android app, N-Navigator, comes next.</li>
@@ -33,7 +34,7 @@ hr{border:0;border-top:1px solid #d8dee7;margin:30px 0} a{color:#1f6feb}
 <tbody>
 <tr>
 <td>Docker Image</td>
-<td><code>local/nomad-navigator:1.1.0</code></td>
+<td><code>local/nomad-navigator:1.2.0</code></td>
 </tr>
 <tr>
 <td>Display name</td>
@@ -68,7 +69,7 @@ hr{border:0;border-top:1px solid #d8dee7;margin:30px 0} a{color:#1f6feb}
 <li><code>server/</code>: the server (Python), in 11 files.</li>
 <li><code>public/</code>: the web page: <code>index.html</code>, <code>app.css</code>, <code>favicon.svg</code>, <code>js/</code> (12 files), <code>vendor/</code> (the map drawing library and the contour library) and <code>assets/</code> (map fonts and icons).</li>
 <li><code>wheels/</code>: the routing engine (Valhalla), the OpenStreetMap reader and the certificate maker, as ready-made Python packages, so the build doesn't download them.</li>
-<li><code>CHANGELOG.md</code>.</li>
+<li><code>CHANGELOG.md</code>, and the GitHub files: <code>README.md</code>, <code>LICENSE</code>, <code>SECURITY.md</code>, <code>THIRD-PARTY-NOTICES.md</code>, <code>RELEASING.md</code>, <code>requirements.txt</code>, <code>.gitignore</code>, <code>.gitattributes</code>, <code>scripts/check-version.sh</code> and <code>.github/</code> (they don't affect the app).</li>
 <li>These directions twice: as <code>nomad-navigator-build-steps.md</code>, and as <strong>Nomad Navigator - Install Directions.html</strong>. Double-click the HTML file, then use the Copy buttons.</li>
 </ul>
 <p><strong>Disk space:</strong> the app itself is about 660 MB once built. Road data for the whole US uses about <strong>15–25 GB</strong> (with about 0.3–1 GB of park outlines and some 20–60 MB of campground and activity details), and about <strong>40 GB must be free while it builds</strong>. nomad1 has plenty.</p>
@@ -78,7 +79,7 @@ hr{border:0;border-top:1px solid #d8dee7;margin:30px 0} a{color:#1f6feb}
 <li><strong>Mac tab:</strong> a normal Terminal tab (<strong>Cmd+T</strong>).</li>
 <li><strong>SSH tab:</strong> a tab logged in to nomad1 (<code>ssh admin1@nomad1</code>).</li>
 </ul>
-<p><strong>Already have 1.0.9?</strong> Skip to <strong>Updating from 1.0.9</strong> just below; you don't need Steps 1–13.</p>
+<p><strong>Already have 1.1.0?</strong> Skip to <strong>Updating from 1.1.0</strong> just below; you don't need Steps 1–13.</p>
 <hr />
 <h2>System requirements</h2>
 <p><strong>Computer running Project NOMAD</strong></p>
@@ -132,6 +133,21 @@ hr{border:0;border-top:1px solid #d8dee7;margin:30px 0} a{color:#1f6feb}
 <td><code>4096</code></td>
 <td><code>2</code></td>
 </tr>
+<tr>
+<td>Building a small country (Costa Rica, Ireland, New Zealand…)</td>
+<td><code>4096</code></td>
+<td>2 or more</td>
+</tr>
+<tr>
+<td>Building Mexico, the UK, Spain or Italy</td>
+<td><code>8192</code></td>
+<td><code>4</code></td>
+</tr>
+<tr>
+<td>Building Germany, France or Canada (like the whole US)</td>
+<td><code>24576</code></td>
+<td><code>6</code></td>
+</tr>
 </tbody>
 </table>
 <p>The building numbers are estimates. <strong>Past builds</strong> in the Road data panel shows the real highest memory use of every build, and the panel tells you before a build whether the limit is enough.</p>
@@ -144,10 +160,11 @@ hr{border:0;border-top:1px solid #d8dee7;margin:30px 0} a{color:#1f6feb}
 <li>an export file, about the size of the road data.</li>
 <li>One state needs about 1–2 GB.</li>
 <li>Topo areas: Southwest Arizona at zoom 15 is about 2 GB plus about 270 MB of elevation (zoom 16 is about 4× the tiles).</li>
+<li><strong>Other countries:</strong> a country's road data is roughly 2–3 times its download (shown beside each country). For example Costa Rica about 40 MB to download, Mexico about 620 MB, the United Kingdom about 1.9 GB, Germany about 4.3 GB, Canada about 5.9 GB. Countries you don't tick use nothing.</li>
 </ul>
 </li>
 <li><strong>Internet:</strong> only for the Docker build (if <code>python:3.12-slim</code> isn't there yet) and for downloading road data or hills data. Everyday use needs none.</li>
-<li><strong>Map pictures:</strong> the states downloaded in NOMAD's Maps Manager.</li>
+<li><strong>Map pictures:</strong> the states and countries downloaded in NOMAD's Maps Manager.</li>
 </ul>
 <p><strong>Devices using it</strong></p>
 <ul>
@@ -159,52 +176,46 @@ hr{border:0;border-top:1px solid #d8dee7;margin:30px 0} a{color:#1f6feb}
 </ul>
 <p><strong>Optional:</strong> Nomad Messages 1.1.2 or newer, for radio positions.</p>
 <p>In the app, <strong>⚙ › ℹ️ About › This computer</strong> shows how the computer compares (✅ / ⚠), and <strong>❓ Help › System requirements</strong> has this list.</p>
-<h2>Changes in 1.1.0</h2>
+<h2>Changes in 1.2.0</h2>
 <ul>
-<li><strong>✏ Suggest a fix</strong> on every place card, for anyone signed in. You can say:<ul>
-<li>it's gone or closed;</li>
-<li>the name or details are wrong (address, phone, hours, website, campground details);</li>
-<li>it's in the wrong spot (tap the right one on the map);</li>
-<li>it's the wrong kind of place.</li>
+<li><strong>🌎 Other countries</strong> in <strong>⚙ › Admin › 🗺 Road data</strong>: a curated list of 48 countries and territories, grouped by region:<ul>
+<li>US territories (Puerto Rico, US Virgin Islands, Guam, N. Mariana Is. &amp; American Samoa);</li>
+<li>Canada &amp; Mexico; Central America; the Caribbean; South America;</li>
+<li>Europe (British Isles, Western, Central, Nordic, Southern); Australia &amp; New Zealand; southern Africa.</li>
+<li><strong>⭐ Popular</strong> buttons (Canada, Mexico, Puerto Rico, United Kingdom, Germany…) and three groups: <strong>Pan-American route</strong>, <strong>Western Europe</strong>, <strong>Scandinavia</strong>.</li>
 </ul>
 </li>
-<li><strong>➕ Add a missing place:</strong> tap the spot on the map, then <strong>➕ Add a missing place</strong>. Give it a name and a kind (gas, water, campground…).</li>
-<li><strong>Admins approve</strong> in <strong>⚙ › Admin › ✏ Place fixes</strong>: <strong>Approve</strong>, <strong>Edit, then approve</strong>, or <strong>Turn down</strong> (with a reason the person sees).<ul>
-<li>Each new suggestion sends the Admins a 🔔, and ⚙ shows how many are waiting. The person who suggested it gets a 🔔 when it's decided.</li>
-<li>An Admin's own fixes can be approved straight away.</li>
+<li><strong>Only what you tick is used.</strong> Countries take no disk, memory or download until they're chosen. A server outside the US can have its own country and <strong>no US states at all</strong>.</li>
+<li>States and countries are built into <strong>one</strong> network, so routes cross borders (for example Arizona and Sonora).</li>
+<li><strong>Map pictures for countries</strong> come from Project NOMAD (<code>mx_20261225_z15.pmtiles</code> and the like); <strong>🖼 Match my installed maps</strong> picks them. A map file whose name isn't recognized is listed under <strong>🖼 Map files not matched</strong>, with <strong>This map is for…</strong>.</li>
+<li><strong>Directions language</strong> in ⚙ › My settings: written and spoken directions in 14 languages, the matching voices, and place names on the map in that language where the map has them.</li>
+<li><strong>Kilometers or miles</strong> to start from where the road data is (miles for the US and the UK, km elsewhere), for anyone who hasn't chosen. A round red-ring speed-limit sign with km. Truck/RV sizes in meters and tonnes with km.</li>
+<li><strong>Addresses the local way:</strong> “Hauptstraße 12” as well as “12 Main St”; accents and letters like ß, ø, å don't matter in search; English names (such as “National Museum”) find places too.</li>
+<li><strong>The map opens on your road data's area</strong> the first time on a device, not on the US.</li>
+<li>USGS Topo is marked <strong>US only</strong> in Add area; contours, relief and 3D work everywhere.</li>
+<li>New Help topics: <strong>Road data for other countries</strong> and <strong>Directions language</strong>.</li>
+<li><strong>No road data rebuild</strong> is needed for 1.2.0 unless you add countries.</li>
 </ul>
-</li>
-<li><strong>Everyone sees approved fixes:</strong> in search (by the old or new name), on the category buttons and map points, and in the Parks lists and cards. They're kept through every road data update. <strong>↩ Undo</strong> puts the original back.</li>
-<li><strong>After a road data update</strong>, fixes that OpenStreetMap now has itself are marked, with <strong>Retire</strong>. The Road data panel says how many.</li>
-<li><strong>OpenStreetMap Notes</strong> (optional, off to start): a public message on the map that volunteer mappers read and fix for everyone.<ul>
-<li>No account is needed, and no names are sent.</li>
-<li>Notes wait until nomad1 has internet, and each fix shows whether its Note is open or resolved.</li>
-<li>Also: <strong>✏ Edit on OpenStreetMap</strong>, and <strong>📤 Export for OpenStreetMap</strong> (CSV).</li>
-</ul>
-</li>
-<li><strong>Export / Import</strong> of the fixes. Full Backups include them.</li>
-<li><strong>No road data rebuild</strong> is needed for 1.1.0.</li>
-</ul>
-<p>1.0.9 added the road data age, reminder and 🔎 Check for newer data. 1.0.8 added the elevation status in 🗺 Map layers and ➕ Add a topo area here. 1.0.7 made the names on the map easier to read (sizes and label boxes). 1.0.6 added the 🏞 Parks button on the map, several categories at once with labels, ▾ Hide list, and keeping your zoom. 1.0.5 added ⛰ Topo maps and the 🗺 Layers button. 1.0.4 added the 🏞 Parks tab, public/private campgrounds, and amenity and activity filters. 1.0.3 added parks, lakes and rivers to search. 1.0.2 added Resource Limits guidance, Build speed, Export / Import and System requirements.</p>
-<h2>Updating from 1.0.9 (you already have Nomad Navigator 1.0.9)</h2>
-<p>Your road data, topo areas, places, people and certificates carry over. <strong>If a road data build or a topo download is running, let it finish or pause it first</strong> (U3 restarts the app; a paused topo download picks up where it left off).</p>
-<p><strong>U1. Mac tab:</strong> download <strong>nomad-navigator-1.1.0.zip</strong> into Downloads, then:</p>
+<p>1.1.0 added ✏ place fixes with Admin approval and optional OpenStreetMap Notes. 1.0.9 added the road data age, reminder and 🔎 Check for newer data. 1.0.8 added the elevation status in 🗺 Map layers and ➕ Add a topo area here. 1.0.7 made the names on the map easier to read (sizes and label boxes). 1.0.6 added the 🏞 Parks button on the map, several categories at once with labels, ▾ Hide list, and keeping your zoom. 1.0.5 added ⛰ Topo maps and the 🗺 Layers button. 1.0.4 added the 🏞 Parks tab, public/private campgrounds, and amenity and activity filters. 1.0.3 added parks, lakes and rivers to search. 1.0.2 added Resource Limits guidance, Build speed, Export / Import and System requirements.</p>
+<h2>Updating from 1.1.0 (you already have Nomad Navigator 1.1.0)</h2>
+<p>Your road data, topo areas, places, place fixes, people and certificates carry over. <strong>If a road data build or a topo download is running, let it finish or pause it first</strong> (U3 restarts the app; a paused topo download picks up where it left off).</p>
+<p><strong>U1. Mac tab:</strong> download <strong>nomad-navigator-1.2.0.zip</strong> into Downloads, then:</p>
 <div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">cd ~/Downloads
-rm -rf nn110
-unzip -q nomad-navigator-1.1.0.zip -d nn110
-scp -r nn110/nomad-navigator admin1@nomad1:~/
+rm -rf nn120
+unzip -q nomad-navigator-1.2.0.zip -d nn120
+scp -r nn120/nomad-navigator admin1@nomad1:~/
 </code></pre></div>
 <p><strong>U2. SSH tab</strong> (log in with <code>ssh admin1@nomad1</code> if needed):</p>
 <div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">cd ~/nomad-navigator
-grep -o 'APP_VERSION = &quot;1.1.0&quot;' server/app.py
-sudo docker build -t local/nomad-navigator:1.1.0 .
+grep -o 'APP_VERSION = &quot;1.2.0&quot;' server/app.py
+sudo docker build -t local/nomad-navigator:1.2.0 .
 </code></pre></div>
-<p>The grep should print <code>APP_VERSION = "1.1.0"</code>. Wait for <code>naming to docker.io/local/nomad-navigator:1.1.0</code>.</p>
+<p>The grep should print <code>APP_VERSION = "1.2.0"</code>. Wait for <code>naming to docker.io/local/nomad-navigator:1.2.0</code>.</p>
 <p><strong>U3. Nomad (Firefox, http://nomad1:8080):</strong> edit <strong>Nomad Navigator</strong>:</p>
 <ol>
 <li>Change the <strong>Docker Image</strong> to:</li>
 </ol>
-<div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code>local/nomad-navigator:1.1.0
+<div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code>local/nomad-navigator:1.2.0
 </code></pre></div>
 <ol start="2">
 <li>Keep the Resource Limits you have (the everyday <code>4096</code> / <code>2</code> is fine).</li>
@@ -212,26 +223,27 @@ sudo docker build -t local/nomad-navigator:1.1.0 .
 </ol>
 <p><strong>U4. Firefox:</strong> open http://nomad1:8590 and press <strong>Cmd+Shift+R</strong>.</p>
 <ol>
-<li><strong>⚙ › ℹ️ About</strong> should say <strong>1.1.0</strong> for both the server and this page.</li>
-<li>Try it: tap a place on the map (for example from <strong>⛽ Gas</strong>), and the card has <strong>✏ Fix</strong> (<strong>✏ Suggest a fix</strong> for everyone else). Tap an empty spot, and the card has <strong>➕ Add a missing place</strong>. Admins: <strong>⚙ › Admin › ✏ Place fixes</strong> lists what's waiting.</li>
-<li>Optional: to send approved fixes to OpenStreetMap as public Notes, tick <strong>Send approved fixes to OpenStreetMap as Notes</strong> in ⚙ › Admin › ✏ Place fixes. You can also choose for each fix.</li>
+<li><strong>⚙ › ℹ️ About</strong> should say <strong>1.2.0</strong> for both the server and this page.</li>
+<li>Try it: <strong>⚙ › 👤 My settings</strong> has <strong>Directions language</strong> (leave it on English (US)). <strong>⚙ › Admin › 🗺 Road data</strong> has <strong>⭐ Popular</strong> buttons and <strong>▸ 🌎 Other countries</strong> below the US regions. Your states stay ticked as they were; <strong>don't press Apply changes</strong> unless you mean to add a country.</li>
+<li>If you have Mexico's map in NOMAD (<code>mx_20261225_z15.pmtiles</code>), <strong>Mexico</strong> now shows 🖼 in the list.</li>
 </ol>
-<p><strong>U5 (optional, if you haven't yet). Add Hills data for contours everywhere in your states.</strong> It's about 1.9 GB for your 8 states and needs internet while downloading.</p>
+<p><strong>U5 (optional). Add Mexico</strong> (or another country) to your road data. It needs internet while downloading, and Mexico adds about 620 MB to download and about 1.5 GB of road data.</p>
 <ol>
-<li>Open <strong>⚙ › Admin › 🗺 Road data</strong>.</li>
-<li>Tick <strong>⛰ Hills data</strong>, and leave <strong>Keep downloads</strong> ticked, so the state files aren't downloaded again.</li>
-<li>Press <strong>Apply changes</strong>, then <strong>Start</strong>. This rebuilds the road data. Check the memory line says "enough"; your <code>24576</code> / <code>6</code> Resource Limits are plenty.</li>
-<li>When it says <strong>✅ Done</strong>, contours, shaded relief, 3D and tap-for-elevation work across those states. Bike and walk routes also get the Hills slider and total climb.</li>
+<li>In Nomad, set Resource Limits to <code>24576</code> / <code>6</code> first (your whole build is rebuilt together), and Save &amp; Restart.</li>
+<li><strong>⚙ › Admin › 🗺 Road data.</strong> Open <strong>🌎 Other countries</strong> and tick <strong>Mexico</strong> (or press <strong>⭐ Mexico</strong>). Leave <strong>Keep downloads</strong> ticked, so the state files aren't downloaded again.</li>
+<li>Check the memory line says “enough”, then press <strong>Apply changes</strong>, then <strong>Start</strong>.</li>
+<li>When it says <strong>✅ Done</strong>, search for a place in Mexico (for example <em>Puerto Peñasco</em>) and route to it from Arizona. Your units stay miles, since your road data is mostly the US.</li>
+<li>Afterwards you can set Resource Limits back to <code>4096</code> / <code>2</code>.</li>
 </ol>
-<p>If you're still on 1.0.8, 1.0.7, 1.0.6, 1.0.5 or 1.0.4, do these same steps (on 1.0.4, topo maps in Step 13 are new to you). If you're on 1.0.3 or 1.0.2, also rebuild the road data once to get the parks, campground and activity details: in <strong>⚙ › Admin › 🗺 Road data</strong>, with <strong>Keep downloads</strong> ticked, press <strong>Apply changes</strong>. For that build, set Resource Limits to <code>24576</code> / <code>6</code> first.</p>
-<p>Then clean up 1.0.9 (see <strong>Cleaning up old versions</strong>).</p>
+<p>If you're still on 1.0.9 or older, do these same steps; the notes in the older directions (Hills data, the 1.0.4 rebuild) still apply.</p>
+<p>Then clean up 1.1.0 (see <strong>Cleaning up old versions</strong>).</p>
 <hr />
 <h2>Step 1: Unzip and copy to nomad1 (Mac tab)</h2>
-<p>Download <strong>nomad-navigator-1.1.0.zip</strong> from the chat into Downloads. Then run these in the Mac tab, and enter the admin1 password when asked:</p>
+<p>Download <strong>nomad-navigator-1.2.0.zip</strong> from the chat into Downloads. Then run these in the Mac tab, and enter the admin1 password when asked:</p>
 <div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">cd ~/Downloads
-rm -rf nn110
-unzip -q nomad-navigator-1.1.0.zip -d nn110
-scp -r nn110/nomad-navigator admin1@nomad1:~/
+rm -rf nn120
+unzip -q nomad-navigator-1.2.0.zip -d nn120
+scp -r nn120/nomad-navigator admin1@nomad1:~/
 </code></pre></div>
 <p>Every file should reach <strong>100%</strong> (there are a few hundred small font files; that's normal).</p>
 <h2>Step 2: Log in to nomad1 (SSH tab)</h2>
@@ -241,7 +253,7 @@ scp -r nn110/nomad-navigator admin1@nomad1:~/
 <div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">cd ~/nomad-navigator
 uname -m
 wc -c Dockerfile server/app.py public/js/panel.js public/vendor/maplibre-gl.js wheels/pyvalhalla-3.9.3-cp312-abi3-manylinux_2_28_x86_64.whl
-grep -o 'APP_VERSION = &quot;1.1.0&quot;' server/app.py
+grep -o 'APP_VERSION = &quot;1.2.0&quot;' server/app.py
 ls public/assets/fonts
 </code></pre></div>
 <ul>
@@ -262,11 +274,11 @@ ls public/assets/fonts
 </tr>
 <tr>
 <td><code>server/app.py</code></td>
-<td>75482</td>
+<td>78252</td>
 </tr>
 <tr>
 <td><code>public/js/panel.js</code></td>
-<td>45915</td>
+<td>45948</td>
 </tr>
 <tr>
 <td><code>public/vendor/maplibre-gl.js</code></td>
@@ -279,7 +291,7 @@ ls public/assets/fonts
 </tbody>
 </table>
 <ul>
-<li>Next it should say <code>APP_VERSION = "1.1.0"</code>, and the last line should list <code>Noto Sans Italic  Noto Sans Medium  Noto Sans Regular  OFL.txt</code>.</li>
+<li>Next it should say <code>APP_VERSION = "1.2.0"</code>, and the last line should list <code>Noto Sans Italic  Noto Sans Medium  Noto Sans Regular  OFL.txt</code>.</li>
 </ul>
 <p>If anything is different, run Step 1 again.</p>
 <h2>Step 4: Make the data folder and share Nomad's maps with it (SSH tab, new install only)</h2>
@@ -303,14 +315,14 @@ ls /opt/project-nomad/storage/nomad-navigator/maps-ro/pmtiles | head
 <p>If you ever download more states in NOMAD's Maps Manager, they show up here (and in Nomad Navigator) by themselves.</p>
 <h2>Step 5: Build the image (SSH tab)</h2>
 <div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">cd ~/nomad-navigator
-sudo docker build -t local/nomad-navigator:1.1.0 .
+sudo docker build -t local/nomad-navigator:1.2.0 .
 </code></pre></div>
-<p>Wait for <code>naming to docker.io/local/nomad-navigator:1.1.0</code> (or <code>Successfully tagged local/nomad-navigator:1.1.0</code>). It takes a minute or two.</p>
+<p>Wait for <code>naming to docker.io/local/nomad-navigator:1.2.0</code> (or <code>Successfully tagged local/nomad-navigator:1.2.0</code>). It takes a minute or two.</p>
 <p>If nomad1 has no internet just then, you'll see <code>osmium-tool skipped</code>. That's fine: the build still works. Road data then reads the state files one by one instead of joining them first, which works the same.</p>
 <h2>Step 6 (optional): Quick test (SSH tab)</h2>
-<div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">sudo docker run --rm -p 8590:8590 -v /opt/project-nomad/storage/nomad-navigator:/app local/nomad-navigator:1.1.0
+<div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">sudo docker run --rm -p 8590:8590 -v /opt/project-nomad/storage/nomad-navigator:/app local/nomad-navigator:1.2.0
 </code></pre></div>
-<p>You should see <code>Nomad Navigator 1.1.0 listening on port 8590 (http and https; data in /app; maps in /app/maps-ro/pmtiles)</code>. If it also says <code>Note: the maps folder … isn't there</code>, do Step 4 again.</p>
+<p>You should see <code>Nomad Navigator 1.2.0 listening on port 8590 (http and https; data in /app; maps in /app/maps-ro/pmtiles)</code>. If it also says <code>Note: the maps folder … isn't there</code>, do Step 4 again.</p>
 <p>Open <strong>http://nomad1:8590</strong> in Firefox. The tab should say <strong>Nomad Navigator</strong>. Press <strong>Ctrl+C</strong> in the SSH tab to stop the test.</p>
 <h2>Step 7: Add the app in Project NOMAD (Firefox)</h2>
 <ol>
@@ -319,7 +331,7 @@ sudo docker build -t local/nomad-navigator:1.1.0 .
 <li>Enter the values below. Each one can be copied.</li>
 </ol>
 <p><strong>Docker Image:</strong></p>
-<div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code>local/nomad-navigator:1.1.0
+<div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code>local/nomad-navigator:1.2.0
 </code></pre></div>
 <p><strong>Display name:</strong></p>
 <div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code>Nomad Navigator
@@ -356,7 +368,7 @@ sudo docker build -t local/nomad-navigator:1.1.0 .
 <h2>Step 9: Build the road data (Firefox, needs internet while downloading)</h2>
 <ol>
 <li><strong>⚙ › 🛠 Admin › 🗺 Road data.</strong> At first, the states that NOMAD has map pictures for are ticked (your 44 states).</li>
-<li>For the <strong>whole US</strong>, click <strong>🇺🇸 Whole US</strong>. (Or tick states one by one, or a whole region with the box beside its name.)</li>
+<li>For the <strong>whole US</strong>, click <strong>🇺🇸 Whole US</strong>. (Or tick states one by one, or a whole region with the box beside its name.) <strong>Other countries:</strong> open <strong>▸ 🌎 Other countries</strong> and tick them, or press a <strong>⭐ Popular</strong> button or a group (<strong>Pan-American route</strong>, <strong>Western Europe</strong>, <strong>Scandinavia</strong>). Countries can be built alone, without any US states.</li>
 <li>The panel shows the download size (about <strong>11 GB</strong> for the whole US), the road data kept afterwards (about <strong>15–25 GB</strong>), the free space, and the room needed while building.</li>
 <li><strong>⛰ Hills data</strong> gives contours, shaded relief and 3D everywhere in the chosen states, and the climb for bike and walk routes. It's about 5–15 GB more for the whole US, or about 1.9 GB for 8 Western states. You can add it now or later.</li>
 <li>Tick <strong>Keep downloads</strong> (recommended), so that a later retry or change doesn't download everything again.</li>
@@ -441,7 +453,7 @@ sudo mv ~/FILE /opt/project-nomad/storage/nomad-navigator/roaddata/imports/
 <p>Any Meshtastic radio works if it sends its position on a channel your base radio shares (GPS radios, radios using a phone's location through the Meshtastic app, or a fixed position). Set <strong>position precision</strong> to full on your private channel. MeshCore radios aren't supported.</p>
 <h2>Step 12: Each device</h2>
 <ol>
-<li>Open <strong>https://nomad1:8590</strong> (after Step 10) or <strong>http://nomad1:8590</strong>, and bookmark it. After an update, press <strong>Cmd+Shift+R</strong> (Mac) or <strong>Ctrl+Shift+R</strong> (Windows) once. <strong>⚙ › ℹ️ About</strong> should say <strong>Nomad Navigator 1.1.0</strong> for both the server and this page.</li>
+<li>Open <strong>https://nomad1:8590</strong> (after Step 10) or <strong>http://nomad1:8590</strong>, and bookmark it. After an update, press <strong>Cmd+Shift+R</strong> (Mac) or <strong>Ctrl+Shift+R</strong> (Windows) once. <strong>⚙ › ℹ️ About</strong> should say <strong>Nomad Navigator 1.2.0</strong> for both the server and this page.</li>
 <li><strong>Who's using this device?</strong> Tap your name and type your PIN. The browser stays signed in until <strong>Switch person</strong> or <strong>Sign out</strong> (your name button, top right). <strong>🔍 Just look things up</strong> lets anyone search and get directions without signing in (nothing is saved). An Admin can turn that off.</li>
 <li>Click anywhere on the page once so the browser allows sounds and spoken directions. If you see the yellow <strong>“Click anywhere…”</strong> bar, click it.</li>
 </ol>
@@ -522,6 +534,7 @@ sudo mv ~/FILE /opt/project-nomad/storage/nomad-navigator/roaddata/imports/
 <li><strong>↑ ↓ Enter</strong> pick a result. <strong>/</strong> jumps to the search box.</li>
 <li><strong>Nearby buttons</strong> under the search box: ⛽ Gas, 🍔 Food, 🛒 Grocery, 🏥 Hospital, 💊 Pharmacy, 🛏 Lodging, ⛺ Camp, 💧 Water, 🅿 Parking, 🚻 Rest area. They show the nearest ones around the middle of the map.</li>
 <li><strong>Tap anywhere on the map</strong> to see the address there.</li>
+<li><strong>Other countries:</strong> addresses work the local way (<em>Hauptstraße 12 Berlin</em>, <em>Calle 5 de Mayo 20</em>), accents don't matter (<em>Bogota</em> finds <em>Bogotá</em>, <em>Strasse</em> finds <em>Straße</em>), and English names find places too.</li>
 </ul>
 <h3>The card</h3>
 <p>Tapping a result, a saved place, a radio dot or the map opens a card: <strong>🧭 Directions here</strong>, <strong>↗ From here</strong>, <strong>➕ Add stop</strong>, <strong>⭐ Save</strong> (or ✏ Edit), <strong>📤 Send to…</strong>, <strong>📋</strong> copy coordinates.</p>
@@ -578,7 +591,7 @@ sudo mv ~/FILE /opt/project-nomad/storage/nomad-navigator/roaddata/imports/
 <tbody>
 <tr>
 <td>👤 My settings</td>
-<td>Miles or kilometers; map colors (light, dark, or same as the device); usual travel mode; <strong>Truck/RV height, width, length, weight</strong>; <strong>When I pick from a list</strong> (keep my zoom / zoom in); <strong>Category lists</strong> (show / start folded); names on the map, <strong>Label size</strong> and <strong>Label boxes</strong>; keep the screen on; hide my radio's position</td>
+<td>Miles or kilometers; <strong>Directions language</strong>; map colors (light, dark, or same as the device); usual travel mode; <strong>Truck/RV height, width, length, weight</strong>; <strong>When I pick from a list</strong> (keep my zoom / zoom in); <strong>Category lists</strong> (show / start folded); names on the map, <strong>Label size</strong> and <strong>Label boxes</strong>; keep the screen on; hide my radio's position</td>
 </tr>
 <tr>
 <td>🔊 Voice &amp; tones</td>
@@ -625,7 +638,7 @@ sudo mv ~/FILE /opt/project-nomad/storage/nomad-navigator/roaddata/imports/
 </tr>
 <tr>
 <td>🗺 Road data</td>
-<td>States by region with sizes, Whole US, Match my installed maps, Clear; Hills data; Keep downloads; totals and free space; <strong>Build speed</strong> and the memory/CPU check; <strong>Apply changes</strong>; <strong>🔄 Update road data</strong>; progress, Cancel, Show log; remove kept downloads or hills files; past builds with peak memory; <strong>📦 Export / 📥 Import road data</strong>; how old it is, <strong>Remind me when road data is older than</strong>, <strong>🔎 Check for newer data</strong> (optional weekly)</td>
+<td>States by region with sizes, Whole US, Match my installed maps, Clear; <strong>⭐ Popular</strong> and <strong>🌎 Other countries</strong>; <strong>🖼 Map files not matched</strong> (This map is for…); Hills data; Keep downloads; totals and free space; <strong>Build speed</strong> and the memory/CPU check; <strong>Apply changes</strong>; <strong>🔄 Update road data</strong>; progress, Cancel, Show log; remove kept downloads or hills files; past builds with peak memory; <strong>📦 Export / 📥 Import road data</strong>; how old it is, <strong>Remind me when road data is older than</strong>, <strong>🔎 Check for newer data</strong> (optional weekly)</td>
 </tr>
 <tr>
 <td>📡 Radio positions</td>
@@ -682,7 +695,8 @@ maps-ro/                NOMAD's maps, read-only (Step 4)
 <ul>
 <li>Road data comes from OpenStreetMap. Most town and city addresses are there; some rural addresses are missing (search then finds the street). Truck limits, speed limits and turn rules are only as complete as OpenStreetMap. <strong>Always follow road signs.</strong> Wrong or missing places can be fixed with <strong>✏ Suggest a fix</strong> (see How to use it).</li>
 <li>Public transit routes aren't possible offline (they need schedules).</li>
-<li>Map pictures only exist for states downloaded in NOMAD's Maps Manager (yours: everything except CT, ME, MA, NH, RI and VT). Routing and search work in every state in the road data; elsewhere the map shows only a rough world view.</li>
+<li>Map pictures only exist for states and countries downloaded in NOMAD's Maps Manager (yours: everything except CT, ME, MA, NH, RI and VT, plus Mexico). Routing and search work in every state and country in the road data; elsewhere the map shows only a rough world view.</li>
+<li>Outside the US: <strong>USGS Topo maps</strong> and the <strong>Parks tab's</strong> US park lists are for the US only. Nomad Navigator's own buttons and Help are in English; only directions follow the Directions language.</li>
 <li>Live navigation in a browser needs the screen on and the page open. N-Navigator for Android (next) will keep going with the screen off.</li>
 <li>The https certificate is nomad1's own, so each device must trust it once (Step 10).</li>
 </ul>
@@ -716,14 +730,14 @@ scp -r nn-new/nomad-navigator admin1@nomad1:~/
 <div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">sudo docker images local/nomad-navigator
 </code></pre></div>
 <p>Remove each <strong>older</strong> version, for example:</p>
-<div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">sudo docker rmi local/nomad-navigator:1.0.9
+<div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">sudo docker rmi local/nomad-navigator:1.1.0
 </code></pre></div>
 <p>(<code>image is being used</code> means Nomad still runs that version: switch Nomad to the new one first.) Then remove leftovers from rebuilding and the copied folder:</p>
 <div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">sudo docker image prune -f
 rm -rf ~/nomad-navigator-old
 </code></pre></div>
 <p>On the Mac, move older <code>nomad-navigator-*.zip</code> files and <code>nn105</code>-style folders from Downloads to the Trash:</p>
-<div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">rm -rf ~/Downloads/nn100 ~/Downloads/nn101 ~/Downloads/nn102 ~/Downloads/nn103 ~/Downloads/nn104 ~/Downloads/nn105 ~/Downloads/nn106 ~/Downloads/nn107 ~/Downloads/nn108 ~/Downloads/nn109 ~/Downloads/nn110 ~/Downloads/nn-new
+<div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">rm -rf ~/Downloads/nn100 ~/Downloads/nn101 ~/Downloads/nn102 ~/Downloads/nn103 ~/Downloads/nn104 ~/Downloads/nn105 ~/Downloads/nn106 ~/Downloads/nn107 ~/Downloads/nn108 ~/Downloads/nn109 ~/Downloads/nn110 ~/Downloads/nn120 ~/Downloads/nn-new
 ls ~/Downloads/nomad-navigator-*.zip
 </code></pre></div>
 <p><strong>Nomad Cleanup</strong> does the image part for all your apps at once; it already removes older <code>local/…</code> images of any app (Nomad Navigator included) and keeps the one Nomad is using.</p>
@@ -737,7 +751,7 @@ ls ~/Downloads/nomad-navigator-*.zip
 sudo sed -i '\#/opt/project-nomad/storage/nomad-navigator/maps-ro#d' /etc/fstab
 sudo systemctl daemon-reload
 sudo rm -rf /opt/project-nomad/storage/nomad-navigator
-sudo docker rmi local/nomad-navigator:1.1.0
+sudo docker rmi local/nomad-navigator:1.2.0
 rm -rf ~/nomad-navigator
 </code></pre></div>
 <p>NOMAD's own maps in <code>/opt/project-nomad/storage/maps</code> are not affected. On each device you can also remove the trusted <strong>Nomad Navigator nomad1 CA</strong> certificate.</p>
@@ -746,7 +760,7 @@ rm -rf ~/nomad-navigator
 <p>Check that the app is running:</p>
 <div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">sudo docker ps --filter name=nomad_custom_nomad_navigator
 </code></pre></div>
-<p>Read its log. A good start shows <code>Nomad Navigator 1.1.0 listening on port 8590 …</code>:</p>
+<p>Read its log. A good start shows <code>Nomad Navigator 1.2.0 listening on port 8590 …</code>:</p>
 <div class="code"><button class="copy" onclick="cp(this)">Copy</button><pre><code class="language-bash">sudo docker logs nomad_custom_nomad_navigator
 </code></pre></div>
 <p>Read the road-data build log (also in ⚙ › Admin › Road data › Show log):</p>
