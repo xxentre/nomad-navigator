@@ -57,3 +57,16 @@ Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributor
 ## License
 
 [MIT](LICENSE) for Nomad Navigator's own code. Third-party parts keep their own licenses.
+
+## Safety and disclaimer
+
+Nomad Navigator is a navigation aid, not a replacement for your own judgment.
+
+- **Always obey road signs, closures and local laws.** They take priority over the app's directions.
+- **Map data can be wrong or out of date.** Roads, addresses, businesses, speed limits and turn rules come from OpenStreetMap volunteers, and offline data gets older over time.
+- **Truck and RV limits are not guaranteed.** Height, width and weight restrictions are only as complete as the map data. Check clearances yourself.
+- **A road or trail on the map is not permission to use it.** It may be closed, private, seasonal, or unsafe for your vehicle. Check access and permit rules before you go.
+- **Don't use the device while driving.** Set your route before you leave, or have a passenger do it.
+- **Don't rely on it alone in remote areas or emergencies.** Carry paper maps, and tell someone your plans.
+
+This software is provided "as is", without warranty of any kind, as stated in the [LICENSE](LICENSE). You use it at your own risk.
